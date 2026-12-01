@@ -1,0 +1,10 @@
+torch>=2.4
+transformers>=4.46,<5
+peft>=0.13,<1
+accelerate>=1.0,<2
+safetensors>=0.4
+pandas>=2.2
+
+# Repair evaluation; training still runs if these optional metrics are omitted.
+codebleu>=0.7
+tree-sitter-language-pack>=0.7

@@ -1,0 +1,80 @@
+import unittest
+
+from lora.pilot import select_pairs
+from lora.train import encode_supervised_example
+
+
+class CharacterTokenizer:
+    eos_token = "<eos>"
+
+    def apply_chat_template(self, messages, *, tokenize, add_generation_prompt):
+        self.last_messages = messages
+        rendered = "".join(f"<{message['role']}>{message['content']}" for message in messages)
+        if add_generation_prompt:
+            rendered += "<assistant>"
+        return rendered
+
+    def __call__(self, text, *, add_special_tokens, truncation):
+        return {"input_ids": [ord(character) for character in text]}
+
+    def decode(self, token_ids, *, skip_special_tokens, clean_up_tokenization_spaces):
+        return "".join(chr(token) for token in token_ids)
+
+
+class TrainingEncodingTests(unittest.TestCase):
+    def test_pilot_selects_whole_pairs(self):
+        rows = [
+            {"pair_id": f"p{pair}", "label": label}
+            for pair in range(4)
+            for label in (1, 0)
+        ]
+        selected = select_pairs(rows, pairs=2, seed=3)
+        pair_ids = {row["pair_id"] for row in selected}
+        self.assertEqual(len(pair_ids), 2)
+        for pair_id in pair_ids:
+            self.assertEqual({row["label"] for row in selected if row["pair_id"] == pair_id}, {0, 1})
+
+    def test_only_assistant_target_receives_loss(self):
+        tokenizer = CharacterTokenizer()
+        example = {
+            "task": "detection",
+            "func": "int f(void) { return 0; }",
+            "target_text": "NO",
+        }
+        encoded = encode_supervised_example(tokenizer, example, max_length=4096)
+        prompt_tokens = encoded["prompt_tokens"]
+        self.assertTrue(all(label == -100 for label in encoded["labels"][:prompt_tokens]))
+        self.assertEqual(
+            encoded["labels"][prompt_tokens:],
+            tokenizer("NO<eos>", add_special_tokens=False, truncation=False)["input_ids"],
+        )
+        self.assertEqual(encoded["labels"][prompt_tokens:], encoded["input_ids"][prompt_tokens:])
+
+    def test_function_is_truncated_without_truncating_target(self):
+        tokenizer = CharacterTokenizer()
+        target = "int fixed(void) { return 0; }"
+        example = {
+            "task": "repair",
+            "func": "int vulnerable(void) {" + "x++;" * 200 + "}",
+            "target_text": target,
+            "cwe": "CWE-119",
+        }
+        full = encode_supervised_example(tokenizer, example, max_length=600)
+        self.assertTrue(full["truncated"])
+        self.assertEqual(len(full["input_ids"]), 600)
+        target_ids = tokenizer(target + "<eos>", add_special_tokens=False, truncation=False)["input_ids"]
+        self.assertEqual(full["labels"][-len(target_ids):], target_ids)
+
+    def test_target_too_large_is_rejected(self):
+        tokenizer = CharacterTokenizer()
+        example = {
+            "task": "repair",
+            "func": "int f(void) { return 0; }",
+            "target_text": "x" * 1000,
+        }
+        with self.assertRaisesRegex(ValueError, "cannot fit"):
+            encode_supervised_example(tokenizer, example, max_length=100)
+
+
+if __name__ == "__main__":
+    unittest.main()

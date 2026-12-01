@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# PrimeVul data, model weights, and generated run artifacts stay outside git.
+data/
+prepared/
+runs/
+checkpoints/
+adapters/
+*.safetensors
