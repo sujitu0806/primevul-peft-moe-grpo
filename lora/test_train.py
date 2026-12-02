@@ -50,6 +50,20 @@ class TrainingEncodingTests(unittest.TestCase):
         self.assertTrue(all(len(row["func"]) <= 4000 for row in selected))
         self.assertEqual(len({row["pair_id"] for row in selected}), 2)
 
+    def test_detection_score_uses_the_trained_answer_tokens(self):
+        from lora.evaluate import _render_full_ids
+
+        tokenizer = CharacterTokenizer()
+        full_ids, completion_start = _render_full_ids(
+            tokenizer,
+            "detection",
+            "int f(void) { return 0; }",
+            "YES",
+            cwe=None,
+        )
+        target = tokenizer("YES<eos>", add_special_tokens=False, truncation=False)["input_ids"]
+        self.assertEqual(full_ids[completion_start:], target)
+
     def test_only_assistant_target_receives_loss(self):
         tokenizer = CharacterTokenizer()
         example = {

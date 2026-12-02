@@ -187,6 +187,7 @@ class TrainConfig:
     lora_alpha: int = 32
     lora_dropout: float = 0.05
     learning_rate: float = 2e-4
+    lr_scheduler_type: str = "cosine"
     epochs: float = 1.0
     max_steps: int = -1
     train_batch_size: int = 1
@@ -335,7 +336,7 @@ def train(config: TrainConfig) -> dict[str, Any]:
         per_device_eval_batch_size=config.eval_batch_size,
         gradient_accumulation_steps=config.gradient_accumulation_steps,
         warmup_ratio=config.warmup_ratio,
-        lr_scheduler_type="cosine",
+        lr_scheduler_type=config.lr_scheduler_type,
         optim="adamw_torch",
         bf16=config.bf16,
         tf32=True,

@@ -56,7 +56,7 @@ def run_pilot(
     model_name: str = "Qwen/Qwen2.5-Coder-1.5B-Instruct",
     pairs: int = 32,
     seed: int = 123456,
-    max_steps: int = 400,
+    max_steps: int = 80,
 ) -> dict[str, Any]:
     subset = select_pairs(read_examples(paired_train_jsonl), pairs=pairs, seed=seed)
     subset_path = output_dir / "pilot_32_pairs.jsonl"
@@ -71,12 +71,15 @@ def run_pilot(
         max_length=4096,
         max_steps=max_steps,
         lora_dropout=0.0,
+        lr_scheduler_type="constant",
+        warmup_ratio=0.0,
         load_best_model_at_end=False,
         train_batch_size=1,
         eval_batch_size=1,
-        gradient_accumulation_steps=1,
-        eval_steps=50,
-        save_steps=50,
+        # One example per step was overwriting the previous example's YES/NO.
+        gradient_accumulation_steps=8,
+        eval_steps=20,
+        save_steps=20,
         logging_steps=10,
     ))
 
@@ -102,23 +105,26 @@ def run_pilot(
             "truncated": truncated,
         })
     parsed = sum(row["parsed"] is not None for row in generation)
+    correct = sum(row["parsed"] == int(row["label"]) for row in generation)
+    counts = pair_report["counts"]
     result = {
         "purpose": "pipeline wiring and overfit check; not a benchmark",
         "pairs": pairs,
         "pair_metrics": pair_report,
         "generation_parse_rate": parsed / len(generation),
+        "generation_label_accuracy": correct / len(generation),
         "checkpoint_reload_verified": True,
-        "passed": pair_report["counts"]["P-C"] == pairs and parsed == len(generation),
+        "passed": counts["P-C"] == pairs and correct == len(generation),
         "training": summary,
     }
     write_json(output_dir / "pilot_metrics.json", result)
     write_jsonl(output_dir / "pilot_generations.jsonl", generation)
     if not result["passed"]:
-        unparsed = [row["response"] for row in generation if row["parsed"] is None][:3]
         raise RuntimeError(
             "Pilot did not overfit all "
-            f"{pairs} pairs: P-C={pair_report['counts']['P-C']}/{pairs}, "
-            f"parsed={parsed}/{len(generation)}. Unparsed samples: {unparsed!r}"
+            f"{pairs} pairs: P-C={counts['P-C']}, P-V={counts['P-V']}, "
+            f"P-B={counts['P-B']}, P-R={counts['P-R']}; "
+            f"generated labels {correct}/{len(generation)}."
         )
     return result
 
@@ -130,7 +136,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--model-name", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
     parser.add_argument("--pairs", type=int, default=32)
     parser.add_argument("--seed", type=int, default=123456)
-    parser.add_argument("--max-steps", type=int, default=400)
+    parser.add_argument("--max-steps", type=int, default=80)
     args = parser.parse_args(argv)
     print(json.dumps(run_pilot(
         args.paired_train_jsonl,

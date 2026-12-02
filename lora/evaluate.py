@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .artifacts import write_csv, write_json, write_jsonl
-from .contracts import CWE_TASK, DETECTION_TASK, REPAIR_TASK, build_messages, parse_cwe
+from .contracts import CWE_TASK, DETECTION_TASK, REPAIR_TASK, parse_cwe
 from .metrics import (
     binary_metrics,
     cwe_metrics,
@@ -54,29 +54,21 @@ def _render_full_ids(
     *,
     cwe: str | None = None,
 ) -> tuple[list[int], int]:
-    prompt = render_prompt(tokenizer, {"task": task, "func": func, "cwe": cwe})
-    prompt_ids = _token_ids(tokenizer, prompt)
-    messages = build_messages(
-        task,
-        func,
-        cwe=cwe,
-        include_assistant=True,
-        target=completion,
+    """Return prompt-plus-answer ids using the same continuation the trainer learns.
+
+    The chat template adds a newline after the end-of-turn token. That newline is
+    not a training label. Scoring it makes YES and NO nearly tied, so every pair
+    fails the 0.5 threshold even when the answer token itself was learned.
+    """
+    prompt_ids = _token_ids(
+        tokenizer,
+        render_prompt(tokenizer, {"task": task, "func": func, "cwe": cwe}),
     )
-    full_text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=False,
-    )
-    full_ids = _token_ids(tokenizer, full_text)
-    prefix = 0
-    for prompt_token, full_token in zip(prompt_ids, full_ids):
-        if prompt_token != full_token:
-            break
-        prefix += 1
-    if prefix < len(prompt_ids) - 1 or prefix >= len(full_ids):
-        raise ValueError("Chat template does not expose a stable assistant completion boundary")
-    return full_ids, prefix
+    eos = tokenizer.eos_token or ""
+    target_ids = _token_ids(tokenizer, completion + eos)
+    if not target_ids:
+        raise ValueError("The assistant target tokenized to an empty sequence")
+    return prompt_ids + target_ids, len(prompt_ids)
 
 
 def _fit_function_for_completions(
