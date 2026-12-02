@@ -50,6 +50,25 @@ class FreezeGateTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "gate failed"):
                 freeze_pass2(adapter, root / "frozen", pass1, pass2, cwe)
 
+    def test_pass2_gate_explains_undefined_macro_f1(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            adapter = root / "candidate"
+            adapter.mkdir()
+            write(adapter / "adapter_config.json", {})
+            pass1 = write(root / "pass1.json", detection_metrics(1.6))
+            pass2 = write(root / "pass2.json", detection_metrics(0.36))
+            cwe = write(root / "cwe.json", {
+                "oracle_detection": {
+                    "coverage": 1.0,
+                    "macro_f1": None,
+                    "eligible_classes": [],
+                },
+                "majority_baseline": {"macro_f1": None},
+            })
+            with self.assertRaisesRegex(RuntimeError, "min_support"):
+                freeze_pass2(adapter, root / "frozen", pass1, pass2, cwe)
+
     def test_pass3_requires_repair_rows_and_detection_retention(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

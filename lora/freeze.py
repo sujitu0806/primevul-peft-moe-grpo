@@ -43,7 +43,13 @@ def freeze_pass2(
         ),
     }
     if not all(checks.values()):
-        raise RuntimeError(f"Pass 2 gate failed: {checks}")
+        detail = ""
+        if oracle.get("macro_f1") is None:
+            detail = (
+                " CWE macro-F1 is undefined because no validation class met "
+                f"min_support (eligible={oracle.get('eligible_classes')})."
+            )
+        raise RuntimeError(f"Pass 2 gate failed: {checks}.{detail}")
     _copy_adapter(adapter, destination)
     result = {
         "pass": "pass2",
