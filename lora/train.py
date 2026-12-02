@@ -198,6 +198,7 @@ class TrainConfig:
     warmup_ratio: float = 0.03
     bf16: bool = True
     save_total_limit: int | None = None
+    load_best_model_at_end: bool = True
 
 
 def on_colab_drive(path: Path) -> bool:
@@ -345,8 +346,8 @@ def train(config: TrainConfig) -> dict[str, Any]:
         save_steps=config.save_steps,
         logging_steps=config.logging_steps,
         save_total_limit=config.save_total_limit,
-        load_best_model_at_end=True,
-        metric_for_best_model="eval_loss",
+        load_best_model_at_end=config.load_best_model_at_end,
+        metric_for_best_model="eval_loss" if config.load_best_model_at_end else None,
         greater_is_better=False,
         report_to=[],
         remove_unused_columns=False,

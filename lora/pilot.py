@@ -17,7 +17,11 @@ from .train import TrainConfig, read_examples, train
 
 
 def select_pairs(
-    rows: Sequence[dict[str, Any]], *, pairs: int, seed: int
+    rows: Sequence[dict[str, Any]],
+    *,
+    pairs: int,
+    seed: int,
+    max_characters: int = 4000,
 ) -> list[dict[str, Any]]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
@@ -29,9 +33,19 @@ def select_pairs(
         for values in grouped.values()
         if len(values) == 2 and {row["label"] for row in values} == {0, 1}
     ]
-    if len(valid) < pairs:
-        raise ValueError(f"Requested {pairs} pairs but only {len(valid)} valid pairs are available")
-    selected = random.Random(seed).sample(valid, pairs)
+    # Keep the vulnerable edit inside the window. Prefix truncation can make a
+    # pair identical and give those two rows opposite YES/NO targets.
+    fitting = [
+        values
+        for values in valid
+        if all(len(str(row.get("func", ""))) <= max_characters for row in values)
+    ]
+    if len(fitting) < pairs:
+        raise ValueError(
+            f"Requested {pairs} pairs of at most {max_characters} characters, "
+            f"but only {len(fitting)} are available"
+        )
+    selected = random.Random(seed).sample(fitting, pairs)
     return [row for pair in selected for row in pair]
 
 
@@ -42,7 +56,7 @@ def run_pilot(
     model_name: str = "Qwen/Qwen2.5-Coder-1.5B-Instruct",
     pairs: int = 32,
     seed: int = 123456,
-    max_steps: int = 200,
+    max_steps: int = 400,
 ) -> dict[str, Any]:
     subset = select_pairs(read_examples(paired_train_jsonl), pairs=pairs, seed=seed)
     subset_path = output_dir / "pilot_32_pairs.jsonl"
@@ -56,6 +70,8 @@ def run_pilot(
         seed=seed,
         max_length=4096,
         max_steps=max_steps,
+        lora_dropout=0.0,
+        load_best_model_at_end=False,
         train_batch_size=1,
         eval_batch_size=1,
         gradient_accumulation_steps=1,
@@ -65,7 +81,7 @@ def run_pilot(
     ))
 
     model, tokenizer = load_model(model_name, Path(summary["adapter_dir"]))
-    scored = score_detection_rows(model, tokenizer, subset)
+    scored = score_detection_rows(model, tokenizer, subset, max_total_tokens=4096)
     pair_report = paired_metrics(scored)
     generation = []
     for row in subset:
@@ -98,9 +114,11 @@ def run_pilot(
     write_json(output_dir / "pilot_metrics.json", result)
     write_jsonl(output_dir / "pilot_generations.jsonl", generation)
     if not result["passed"]:
+        unparsed = [row["response"] for row in generation if row["parsed"] is None][:3]
         raise RuntimeError(
-            "Pilot did not overfit all 32 pairs with fully parseable outputs; "
-            "fix the pipeline before starting 7B"
+            "Pilot did not overfit all "
+            f"{pairs} pairs: P-C={pair_report['counts']['P-C']}/{pairs}, "
+            f"parsed={parsed}/{len(generation)}. Unparsed samples: {unparsed!r}"
         )
     return result
 
@@ -112,7 +130,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--model-name", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
     parser.add_argument("--pairs", type=int, default=32)
     parser.add_argument("--seed", type=int, default=123456)
-    parser.add_argument("--max-steps", type=int, default=200)
+    parser.add_argument("--max-steps", type=int, default=400)
     args = parser.parse_args(argv)
     print(json.dumps(run_pilot(
         args.paired_train_jsonl,

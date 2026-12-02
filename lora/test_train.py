@@ -36,6 +36,20 @@ class TrainingEncodingTests(unittest.TestCase):
         for pair_id in pair_ids:
             self.assertEqual({row["label"] for row in selected if row["pair_id"] == pair_id}, {0, 1})
 
+    def test_pilot_keeps_pairs_inside_the_context_window(self):
+        rows = []
+        for pair in range(4):
+            text = "x" * (20000 if pair < 2 else 20)
+            for label in (1, 0):
+                rows.append({
+                    "pair_id": f"p{pair}",
+                    "label": label,
+                    "func": f"{text}-{label}",
+                })
+        selected = select_pairs(rows, pairs=2, seed=1)
+        self.assertTrue(all(len(row["func"]) <= 4000 for row in selected))
+        self.assertEqual(len({row["pair_id"] for row in selected}), 2)
+
     def test_only_assistant_target_receives_loss(self):
         tokenizer = CharacterTokenizer()
         example = {
