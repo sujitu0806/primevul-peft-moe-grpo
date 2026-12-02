@@ -1,7 +1,9 @@
+from pathlib import Path
+from types import SimpleNamespace
 import unittest
 
 from lora.pilot import select_pairs
-from lora.train import encode_supervised_example
+from lora.train import checkpoint_directory, encode_supervised_example, ensure_trainable_checkpointing
 
 
 class CharacterTokenizer:
@@ -64,6 +66,35 @@ class TrainingEncodingTests(unittest.TestCase):
         self.assertEqual(len(full["input_ids"]), 600)
         target_ids = tokenizer(target + "<eos>", add_special_tokens=False, truncation=False)["input_ids"]
         self.assertEqual(full["labels"][-len(target_ids):], target_ids)
+
+    def test_drive_checkpoints_stay_on_local_scratch(self):
+        drive_run = checkpoint_directory(
+            Path("/content/drive/MyDrive/primevul_qwen_lora/runs/pilot_1_5b")
+        )
+        self.assertEqual(drive_run, Path("/content/primevul_lora_checkpoints/pilot_1_5b"))
+        local_run = checkpoint_directory(Path("/tmp/pilot_1_5b"))
+        self.assertEqual(local_run, Path("/tmp/pilot_1_5b/checkpoints"))
+
+    def test_checkpointing_enables_input_grads_on_the_base_model(self):
+        class Base:
+            def __init__(self):
+                self.config = SimpleNamespace(use_cache=True)
+                self.calls = 0
+
+            def enable_input_require_grads(self):
+                self.calls += 1
+
+        class Wrapper:
+            def __init__(self):
+                self.base = Base()
+
+            def get_base_model(self):
+                return self.base
+
+        wrapper = Wrapper()
+        ensure_trainable_checkpointing(wrapper)
+        self.assertFalse(wrapper.base.config.use_cache)
+        self.assertEqual(wrapper.base.calls, 1)
 
     def test_target_too_large_is_rejected(self):
         tokenizer = CharacterTokenizer()

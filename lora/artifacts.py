@@ -28,33 +28,60 @@ def config_fingerprint(config: dict[str, Any]) -> str:
     return sha256_text(canonical)
 
 
+def _commit_text(path: Path, write, *, newline: str | None = None) -> None:
+    """Write text atomically, and fall back when the filesystem rejects fsync or rename.
+
+    Colab's Google Drive mount returns ENOTSUP for fsync and some renames. The
+    pilot's first action is one of these writes, so a Drive-backed run dies
+    before training starts.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            newline=newline,
+            dir=path.parent,
+            delete=False,
+        ) as handle:
+            temporary_path = Path(handle.name)
+            write(handle)
+            handle.flush()
+            try:
+                os.fsync(handle.fileno())
+            except OSError:
+                pass
+        os.replace(temporary_path, path)
+    except OSError:
+        if temporary_path is not None:
+            try:
+                temporary_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+        with path.open("w", encoding="utf-8", newline=newline) as handle:
+            write(handle)
+            handle.flush()
+
+
 def write_json(path: Path, value: Any) -> None:
     """Atomically write stable, strict JSON."""
-    path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n"
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=path.parent, delete=False
-    ) as handle:
-        handle.write(payload)
-        handle.flush()
-        os.fsync(handle.fileno())
-        temporary = Path(handle.name)
-    temporary.replace(path)
+    _commit_text(path, lambda handle: handle.write(payload))
 
 
 def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> int:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    materialized = list(rows)
     count = 0
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=path.parent, delete=False
-    ) as handle:
-        for row in rows:
+
+    def write(handle) -> None:
+        nonlocal count
+        count = 0
+        for row in materialized:
             handle.write(json.dumps(row, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n")
             count += 1
-        handle.flush()
-        os.fsync(handle.fileno())
-        temporary = Path(handle.name)
-    temporary.replace(path)
+
+    _commit_text(path, write)
     return count
 
 
@@ -63,21 +90,20 @@ def write_csv(
     rows: Iterable[dict[str, Any]],
     fieldnames: Sequence[str],
 ) -> int:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    materialized = list(rows)
     count = 0
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", newline="", dir=path.parent, delete=False
-    ) as handle:
+
+    def write(handle) -> None:
+        nonlocal count
+        count = 0
         writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
-        for row in rows:
+        for row in materialized:
             unexpected = set(row) - set(fieldnames)
             if unexpected:
                 raise ValueError(f"CSV row contains unexpected fields: {sorted(unexpected)}")
             writer.writerow(row)
             count += 1
-        handle.flush()
-        os.fsync(handle.fileno())
-        temporary = Path(handle.name)
-    temporary.replace(path)
+
+    _commit_text(path, write, newline="")
     return count

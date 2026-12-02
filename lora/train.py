@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
 import random
+import shutil
 from typing import Any, Sequence
 
 from .artifacts import config_fingerprint, sha256_file, sha256_text, write_json
@@ -199,6 +200,37 @@ class TrainConfig:
     save_total_limit: int | None = None
 
 
+def on_colab_drive(path: Path) -> bool:
+    resolved = path if path.is_absolute() else path.absolute()
+    return resolved == Path("/content/drive") or Path("/content/drive") in resolved.parents
+
+
+def checkpoint_directory(output_dir: Path) -> Path:
+    """Keep Trainer's many checkpoint files off the Drive mount.
+
+    Drive accepts ordinary adapter writes and rejects the rename/fsync pattern
+    Trainer uses for step checkpoints. Local scratch avoids that failure.
+    """
+    if on_colab_drive(output_dir):
+        return Path("/content/primevul_lora_checkpoints") / output_dir.name
+    return output_dir / "checkpoints"
+
+
+def ensure_trainable_checkpointing(model: Any) -> None:
+    """Keep LoRA parameters in the autograd graph when activations are recomputed.
+
+    transformers before 5.0 does not do this for a PeftModel, so the first
+    backward fails with "element 0 of tensors does not require grad".
+    """
+    base = model.get_base_model() if hasattr(model, "get_base_model") else model
+    if hasattr(base, "config"):
+        base.config.use_cache = False
+    if hasattr(base, "enable_input_require_grads"):
+        base.enable_input_require_grads()
+    elif hasattr(model, "enable_input_require_grads"):
+        model.enable_input_require_grads()
+
+
 def _load_model_and_tokenizer(config: TrainConfig) -> tuple[Any, Any]:
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
@@ -228,6 +260,9 @@ def _load_model_and_tokenizer(config: TrainConfig) -> tuple[Any, Any]:
             target_modules=list(DEFAULT_TARGET_MODULES),
         )
         model = get_peft_model(model, lora_config)
+    ensure_trainable_checkpointing(model)
+    if hasattr(model, "gradient_checkpointing_enable"):
+        model.gradient_checkpointing_enable()
     return model, tokenizer
 
 
@@ -284,8 +319,12 @@ def train(config: TrainConfig) -> dict[str, Any]:
             "validation": validation_dataset.skipped,
         })
 
+    checkpoints = checkpoint_directory(output_dir)
+    if on_colab_drive(output_dir) and checkpoints.exists():
+        shutil.rmtree(checkpoints)
+    checkpoints.mkdir(parents=True, exist_ok=True)
     arguments = TrainingArguments(
-        output_dir=str(output_dir / "checkpoints"),
+        output_dir=str(checkpoints),
         seed=config.seed,
         data_seed=config.seed,
         num_train_epochs=config.epochs,
@@ -319,7 +358,16 @@ def train(config: TrainConfig) -> dict[str, Any]:
         eval_dataset=validation_dataset,
         data_collator=AssistantOnlyCollator(tokenizer.pad_token_id),
     )
+    ensure_trainable_checkpointing(model)
     result = trainer.train()
+    if checkpoints.resolve() != (output_dir / "checkpoints").resolve():
+        saved_checkpoints = output_dir / "checkpoints"
+        try:
+            if saved_checkpoints.exists():
+                shutil.rmtree(saved_checkpoints)
+            shutil.copytree(checkpoints, saved_checkpoints)
+        except OSError as exc:
+            print(f"Warning: could not copy checkpoints to {saved_checkpoints}: {exc}")
     adapter_dir = output_dir / "candidate_adapter"
     trainer.save_model(str(adapter_dir))
     tokenizer.save_pretrained(adapter_dir)
