@@ -205,29 +205,6 @@ def _memorization_report(
     }
 
 
-def _stall_callback() -> Any:
-    from transformers import TrainerCallback
-
-    class StopIfLossStalls(TrainerCallback):
-        def __init__(self) -> None:
-            self.losses: list[float] = []
-
-        def on_evaluate(self, args: Any, state: Any, control: Any, metrics: dict[str, Any] | None = None, **kwargs: Any) -> Any:
-            loss = None if metrics is None else metrics.get("eval_loss")
-            if loss is None:
-                return control
-            self.losses.append(float(loss))
-            if len(self.losses) >= 3 and min(self.losses) > 0.25 and self.losses[-1] > min(self.losses) - 0.03:
-                print(
-                    f"Stopping early: eval loss stalled at {self.losses[-1]:.3f}. "
-                    "The YES/NO token is not moving."
-                )
-                control.should_training_stop = True
-            return control
-
-    return StopIfLossStalls()
-
-
 def _release_gpu() -> None:
     import gc
     gc.collect()
@@ -299,14 +276,22 @@ def run_pilot(
         )
     _release_gpu()
 
+    # The one-pair loss stayed near 0.3 until epoch 16, then fell to 0.
+    # Stopping during that flat stretch throws away a run that is still learning.
+    accumulation = 4
+    steps_per_epoch = max(1, len(subset) // accumulation)
+    full_steps = max(max_steps, 24 * steps_per_epoch)
+    print(
+        f"1-pair probe passed. Training {pairs} pairs for {full_steps} steps "
+        f"({full_steps / steps_per_epoch:.0f} epochs)."
+    )
     summary = _train_rows(
         subset,
         output_dir,
         model_name=model_name,
         seed=seed,
-        max_steps=max_steps,
-        gradient_accumulation_steps=4,
-        callbacks=[_stall_callback()],
+        max_steps=full_steps,
+        gradient_accumulation_steps=accumulation,
     )
     _release_gpu()
     report = _memorization_report(model_name, Path(summary["adapter_dir"]), subset)
