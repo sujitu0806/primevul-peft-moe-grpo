@@ -2,7 +2,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import unittest
 
-from lora.pilot import select_pairs
+from lora.pilot import select_pairs, select_trainable_pairs, supervised_answer
 from lora.train import checkpoint_directory, encode_supervised_example, ensure_trainable_checkpointing
 
 
@@ -49,6 +49,27 @@ class TrainingEncodingTests(unittest.TestCase):
         selected = select_pairs(rows, pairs=2, seed=1)
         self.assertTrue(all(len(row["func"]) <= 4000 for row in selected))
         self.assertEqual(len({row["pair_id"] for row in selected}), 2)
+
+    def test_trainable_pairs_drop_examples_that_would_be_truncated(self):
+        rows = []
+        for pair, size in enumerate((20, 5000)):
+            for label in (1, 0):
+                rows.append({
+                    "pair_id": f"p{pair}",
+                    "label": label,
+                    "task": "detection",
+                    "func": f"int f(void) {{ return {pair + label}; }}" + ("x" * size),
+                    "target_text": "YES" if label else "NO",
+                })
+        selected = select_trainable_pairs(
+            rows, CharacterTokenizer(), pairs=1, seed=0, max_length=1200
+        )
+        self.assertEqual({row["pair_id"] for row in selected}, {"p0"})
+        self.assertTrue(
+            supervised_answer(CharacterTokenizer(), selected[0], 1200).startswith(
+                selected[0]["target_text"]
+            )
+        )
 
     def test_detection_score_uses_the_trained_answer_tokens(self):
         from lora.evaluate import _render_full_ids

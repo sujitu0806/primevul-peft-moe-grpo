@@ -198,6 +198,7 @@ class TrainConfig:
     logging_steps: int = 10
     warmup_ratio: float = 0.03
     bf16: bool = True
+    gradient_checkpointing: bool = True
     save_total_limit: int | None = None
     load_best_model_at_end: bool = True
 
@@ -249,7 +250,8 @@ def _load_model_and_tokenizer(config: TrainConfig) -> tuple[Any, Any]:
         attn_implementation="sdpa",
     )
     model.config.use_cache = False
-    model.gradient_checkpointing_enable()
+    if config.gradient_checkpointing:
+        model.gradient_checkpointing_enable()
     if config.adapter_in:
         model = PeftModel.from_pretrained(model, config.adapter_in, is_trainable=True)
     else:
@@ -262,13 +264,14 @@ def _load_model_and_tokenizer(config: TrainConfig) -> tuple[Any, Any]:
             target_modules=list(DEFAULT_TARGET_MODULES),
         )
         model = get_peft_model(model, lora_config)
-    ensure_trainable_checkpointing(model)
-    if hasattr(model, "gradient_checkpointing_enable"):
-        model.gradient_checkpointing_enable()
+    if config.gradient_checkpointing:
+        ensure_trainable_checkpointing(model)
+        if hasattr(model, "gradient_checkpointing_enable"):
+            model.gradient_checkpointing_enable()
     return model, tokenizer
 
 
-def train(config: TrainConfig) -> dict[str, Any]:
+def train(config: TrainConfig, callbacks: Sequence[Any] | None = None) -> dict[str, Any]:
     import peft
     import torch
     import transformers
@@ -340,7 +343,7 @@ def train(config: TrainConfig) -> dict[str, Any]:
         optim="adamw_torch",
         bf16=config.bf16,
         tf32=True,
-        gradient_checkpointing=True,
+        gradient_checkpointing=config.gradient_checkpointing,
         eval_strategy="steps",
         save_strategy="steps",
         eval_steps=config.eval_steps,
@@ -359,8 +362,10 @@ def train(config: TrainConfig) -> dict[str, Any]:
         train_dataset=train_dataset,
         eval_dataset=validation_dataset,
         data_collator=AssistantOnlyCollator(tokenizer.pad_token_id),
+        callbacks=list(callbacks or []),
     )
-    ensure_trainable_checkpointing(model)
+    if config.gradient_checkpointing:
+        ensure_trainable_checkpointing(model)
     result = trainer.train()
     if checkpoints.resolve() != (output_dir / "checkpoints").resolve():
         saved_checkpoints = output_dir / "checkpoints"
