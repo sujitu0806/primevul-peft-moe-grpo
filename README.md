@@ -74,7 +74,7 @@ Install the dependencies:
 python -m pip install -r requirements-lora.txt
 ```
 
-Before 7B training, the notebook runs a deliberately small 1.5B check:
+The notebook first runs a deliberately small 1.5B overfit check:
 
 ```bash
 python -m lora.pilot \
@@ -86,7 +86,7 @@ The pilot must overfit 32 train pairs, emit parseable `YES`/`NO` responses,
 save the adapter, and reload it successfully. It is a wiring check, not a
 reported benchmark.
 
-The notebook then runs the 7B train, validation, checkpoint-selection, freeze,
+The notebook then runs the 1.5B train, validation, checkpoint-selection, freeze,
 and held-out evaluation commands. Pass 1 freezes the final training adapter by default. Intermediate checkpoint
 scoring remains available as an ablation. Pass 2 and Pass 3 have explicit retention gates before their
 adapters are copied to immutable `frozen_adapter/` directories. No test shard
