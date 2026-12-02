@@ -17,7 +17,7 @@ from .train import TrainConfig, encode_supervised_example, read_examples, train
 
 
 PILOT_MAX_LENGTH = 1024
-PROBE_STEPS = 30
+PROBE_STEPS = 40
 
 
 def select_pairs(
@@ -72,6 +72,10 @@ def select_trainable_pairs(
         if len(members) != 2 or {int(row["label"]) for row in members} != {0, 1}:
             continue
         if members[0].get("func") == members[1].get("func"):
+            continue
+        # A function this long cannot fit. Tokenizing it only trips the
+        # tokenizer's model-length warning.
+        if any(len(str(row.get("func", ""))) > max_length * 4 for row in members):
             continue
         try:
             encoded = [
@@ -133,7 +137,7 @@ def _train_rows(
         seed=seed,
         max_length=PILOT_MAX_LENGTH,
         max_steps=max_steps,
-        learning_rate=1e-3,
+        learning_rate=2e-4,
         lora_dropout=0.0,
         lr_scheduler_type="constant",
         warmup_ratio=0.0,
@@ -177,6 +181,11 @@ def _memorization_report(
             "truncated": truncated,
         })
     correct = sum(row["parsed"] == int(row["label"]) for row in generation)
+    mismatches = [
+        f"label={row['label']} response={row['response']!r}"
+        for row in generation
+        if row["parsed"] != int(row["label"])
+    ][:4]
     counts = pair_report["counts"]
     pairs = len({row["pair_id"] for row in rows})
     return {
@@ -190,7 +199,8 @@ def _memorization_report(
             f"P-B={counts['P-B']}, P-R={counts['P-R']}; "
             f"generated labels {correct}/{len(generation)}; "
             f"mean score vulnerable={_mean_score(scored, 1):.3f}, "
-            f"benign={_mean_score(scored, 0):.3f}"
+            f"benign={_mean_score(scored, 0):.3f}; "
+            f"mismatches={mismatches!r}"
         ),
     }
 

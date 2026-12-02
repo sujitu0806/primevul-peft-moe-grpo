@@ -420,6 +420,12 @@ def generate_response(
         max_input_tokens=max_input_tokens,
     )
     inputs = torch.tensor([prompt_ids], device=model.device)
+    generation_config = getattr(model, "generation_config", None)
+    if generation_config is not None:
+        generation_config.do_sample = False
+        for name in ("temperature", "top_p", "top_k"):
+            if hasattr(generation_config, name):
+                setattr(generation_config, name, None)
     with torch.inference_mode():
         output = model.generate(
             input_ids=inputs,
