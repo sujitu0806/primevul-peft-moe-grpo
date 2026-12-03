@@ -1,0 +1,454 @@
+{
+  "status": "ungated, single seed (123456), exploratory; no tuned cutoff (only paired validation, 50% vulnerable, was scored)",
+  "models": {
+    "base": {
+      "label": "Untuned Qwen2.5-Coder-1.5B",
+      "test": {
+        "auc": 0.7630293544352336,
+        "ap": 0.06920722082254771,
+        "recall_at_1pct_fpr": 0.034532374100719423,
+        "f1_at_0_5": 0.05237180211747862,
+        "fp_at_0_5": 25151
+      },
+      "test_pairs_at_0_5": {
+        "P-C": 0,
+        "P-V": 564,
+        "P-B": 0,
+        "P-R": 0
+      },
+      "test_pair_order": 0.43351063829787234,
+      "cwe": {
+        "pass2_validation": {
+          "macro_f1": 0.021739130434782608,
+          "accuracy": 0.04081632653061224,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.010869565217391304,
+          "majority_accuracy": 0.14285714285714285,
+          "rows": 49
+        },
+        "pass2_test": {
+          "macro_f1": 0.017391304347826087,
+          "accuracy": 0.029411764705882353,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.002484472049689441,
+          "majority_accuracy": 0.029411764705882353,
+          "rows": 34
+        }
+      },
+      "repair": {
+        "rows": 564,
+        "labeled_cwe": 28,
+        "detected": 564,
+        "cwe_correct": 1,
+        "pipeline_ready": 1,
+        "pipeline_ready_rate_labeled": 0.03571428571428571,
+        "labeled": {
+          "rows": 28,
+          "identity_codebleu": 0.925005107245183,
+          "raw": {
+            "syntax_valid": 0.0,
+            "codebleu": 0.5920384146599863,
+            "changed": 1.0
+          },
+          "unfenced": {
+            "syntax_valid": 0.6071428571428571,
+            "codebleu": 0.6173591004608563,
+            "changed": 0.42857142857142855
+          },
+          "detector_flip_rate": 0.0,
+          "truncated_prompt": 4
+        },
+        "all": {
+          "rows": 564,
+          "identity_codebleu": 0.9390933506787786,
+          "raw": {
+            "syntax_valid": 0.0,
+            "codebleu": 0.4471748657551772,
+            "changed": 1.0
+          },
+          "unfenced": {
+            "syntax_valid": 0.6684397163120568,
+            "codebleu": 0.45875535841911713,
+            "changed": 0.6117021276595744
+          },
+          "detector_flip_rate": 0.0,
+          "truncated_prompt": 99
+        }
+      }
+    },
+    "plain-pass3": {
+      "label": "Method 1: plain LoRA, after pass 3",
+      "test": {
+        "auc": 0.8377835643921411,
+        "ap": 0.13324384234438977,
+        "recall_at_1pct_fpr": 0.08489208633093526,
+        "f1_at_0_5": 0.14218504966021955,
+        "fp_at_0_5": 6413,
+        "dauc_vs_base_95ci": [
+          0.06251243865765349,
+          0.08687377061538262
+        ],
+        "dap_vs_base_95ci": [
+          0.04878626412365094,
+          0.0828939345681169
+        ]
+      },
+      "test_pairs_at_0_5": {
+        "P-C": 0,
+        "P-V": 436,
+        "P-B": 109,
+        "P-R": 19
+      },
+      "test_pair_order": 0.38475177304964536,
+      "cwe": {
+        "pass2_validation": {
+          "macro_f1": 0.05652173913043478,
+          "accuracy": 0.10204081632653061,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.010869565217391304,
+          "majority_accuracy": 0.14285714285714285,
+          "rows": 49
+        },
+        "pass2_test": {
+          "macro_f1": 0.046026437330785146,
+          "accuracy": 0.11764705882352941,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.002484472049689441,
+          "majority_accuracy": 0.029411764705882353,
+          "rows": 34
+        }
+      },
+      "repair": {
+        "rows": 564,
+        "labeled_cwe": 28,
+        "detected": 436,
+        "cwe_correct": 1,
+        "pipeline_ready": 1,
+        "pipeline_ready_rate_labeled": 0.03571428571428571,
+        "labeled": {
+          "rows": 28,
+          "identity_codebleu": 0.925005107245183,
+          "raw": {
+            "syntax_valid": 0.6428571428571429,
+            "codebleu": 0.6251223109017026,
+            "changed": 0.32142857142857145
+          },
+          "unfenced": {
+            "syntax_valid": 0.6428571428571429,
+            "codebleu": 0.6251223109017026,
+            "changed": 0.32142857142857145
+          },
+          "detector_flip_rate": 0.25,
+          "truncated_prompt": 4
+        },
+        "all": {
+          "rows": 564,
+          "identity_codebleu": 0.9390933506787786,
+          "raw": {
+            "syntax_valid": 0.6613475177304965,
+            "codebleu": 0.4949191873914439,
+            "changed": 0.39361702127659576
+          },
+          "unfenced": {
+            "syntax_valid": 0.6613475177304965,
+            "codebleu": 0.4949191873914439,
+            "changed": 0.39361702127659576
+          },
+          "detector_flip_rate": 0.21099290780141844,
+          "truncated_prompt": 99
+        }
+      }
+    },
+    "routed-pass3": {
+      "label": "Method 2: routed LoRA-MoE, after pass 3",
+      "test": {
+        "auc": 0.8317545614523609,
+        "ap": 0.12731334157626842,
+        "recall_at_1pct_fpr": 0.09352517985611511,
+        "f1_at_0_5": 0.1387504791107704,
+        "fp_at_0_5": 6589,
+        "dauc_vs_base_95ci": [
+          0.05732333916756027,
+          0.08096227777251556
+        ],
+        "dap_vs_base_95ci": [
+          0.04362265469964847,
+          0.07521786361487023
+        ]
+      },
+      "test_pairs_at_0_5": {
+        "P-C": 6,
+        "P-V": 431,
+        "P-B": 109,
+        "P-R": 18
+      },
+      "test_pair_order": 0.424645390070922,
+      "cwe": {
+        "pass2_validation": {
+          "macro_f1": 0.049999999999999996,
+          "accuracy": 0.08163265306122448,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.010869565217391304,
+          "majority_accuracy": 0.14285714285714285,
+          "rows": 49
+        },
+        "pass2_test": {
+          "macro_f1": 0.04485852311939268,
+          "accuracy": 0.08823529411764706,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.002484472049689441,
+          "majority_accuracy": 0.029411764705882353,
+          "rows": 34
+        }
+      },
+      "repair": {
+        "rows": 564,
+        "labeled_cwe": 28,
+        "detected": 437,
+        "cwe_correct": 1,
+        "pipeline_ready": 1,
+        "pipeline_ready_rate_labeled": 0.03571428571428571,
+        "labeled": {
+          "rows": 28,
+          "identity_codebleu": 0.925005107245183,
+          "raw": {
+            "syntax_valid": 0.6428571428571429,
+            "codebleu": 0.62352608122482,
+            "changed": 0.25
+          },
+          "unfenced": {
+            "syntax_valid": 0.6428571428571429,
+            "codebleu": 0.62352608122482,
+            "changed": 0.25
+          },
+          "detector_flip_rate": 0.21428571428571427,
+          "truncated_prompt": 4
+        },
+        "all": {
+          "rows": 564,
+          "identity_codebleu": 0.9390933506787786,
+          "raw": {
+            "syntax_valid": 0.6631205673758865,
+            "codebleu": 0.4931815807128922,
+            "changed": 0.37943262411347517
+          },
+          "unfenced": {
+            "syntax_valid": 0.6631205673758865,
+            "codebleu": 0.4931815807128922,
+            "changed": 0.37943262411347517
+          },
+          "detector_flip_rate": 0.2198581560283688,
+          "truncated_prompt": 99
+        }
+      }
+    }
+  },
+  "passes": {
+    "plain/pass1": {
+      "val_pairs": {
+        "P-C": 13,
+        "P-V": 28,
+        "P-B": 505,
+        "P-R": 16
+      },
+      "test_pairs": {
+        "P-C": 14,
+        "P-V": 29,
+        "P-B": 505,
+        "P-R": 16
+      },
+      "test_pair_order": 0.3874113475177305,
+      "test_paired_auc": 0.4821531864594336,
+      "cwe": null,
+      "train_minutes": 6.118123993633333,
+      "steps": 1394,
+      "examples": 22296,
+      "skipped": 0
+    },
+    "plain/pass2": {
+      "val_pairs": {
+        "P-C": 4,
+        "P-V": 416,
+        "P-B": 123,
+        "P-R": 19
+      },
+      "test_pairs": {
+        "P-C": 2,
+        "P-V": 436,
+        "P-B": 113,
+        "P-R": 13
+      },
+      "test_pair_order": 0.36347517730496454,
+      "test_paired_auc": 0.48138297872340424,
+      "cwe": {
+        "pass2_validation": {
+          "macro_f1": 0.04935064935064935,
+          "accuracy": 0.10204081632653061,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.010869565217391304,
+          "majority_accuracy": 0.14285714285714285,
+          "rows": 49
+        },
+        "pass2_test": {
+          "macro_f1": 0.03567447045707915,
+          "accuracy": 0.11764705882352941,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.002484472049689441,
+          "majority_accuracy": 0.029411764705882353,
+          "rows": 34
+        }
+      },
+      "train_minutes": 1.3023450902833331,
+      "steps": 206,
+      "examples": 3292,
+      "skipped": 0
+    },
+    "plain/pass3": {
+      "val_pairs": {
+        "P-C": 5,
+        "P-V": 400,
+        "P-B": 132,
+        "P-R": 25
+      },
+      "test_pairs": {
+        "P-C": 0,
+        "P-V": 436,
+        "P-B": 109,
+        "P-R": 19
+      },
+      "test_pair_order": 0.38475177304964536,
+      "test_paired_auc": 0.48327391730798247,
+      "cwe": null,
+      "train_minutes": 3.0767158649333335,
+      "steps": 293,
+      "examples": 4683,
+      "skipped": 759
+    },
+    "routed/pass1": {
+      "val_pairs": {
+        "P-C": 14,
+        "P-V": 54,
+        "P-B": 474,
+        "P-R": 20
+      },
+      "test_pairs": {
+        "P-C": 18,
+        "P-V": 59,
+        "P-B": 469,
+        "P-R": 18
+      },
+      "test_pair_order": 0.399822695035461,
+      "test_paired_auc": 0.4837942004929329,
+      "cwe": null,
+      "train_minutes": 10.183554168683335,
+      "steps": 1394,
+      "examples": 22296,
+      "skipped": 0
+    },
+    "routed/pass2": {
+      "val_pairs": {
+        "P-C": 3,
+        "P-V": 422,
+        "P-B": 115,
+        "P-R": 22
+      },
+      "test_pairs": {
+        "P-C": 1,
+        "P-V": 449,
+        "P-B": 102,
+        "P-R": 12
+      },
+      "test_pair_order": 0.40691489361702127,
+      "test_paired_auc": 0.48345468034807104,
+      "cwe": {
+        "pass2_validation": {
+          "macro_f1": 0.06460254721124287,
+          "accuracy": 0.12244897959183673,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.010869565217391304,
+          "majority_accuracy": 0.14285714285714285,
+          "rows": 49
+        },
+        "pass2_test": {
+          "macro_f1": 0.058667419536984754,
+          "accuracy": 0.14705882352941177,
+          "parsed": 1.0,
+          "majority_macro_f1": 0.002484472049689441,
+          "majority_accuracy": 0.029411764705882353,
+          "rows": 34
+        }
+      },
+      "train_minutes": 2.079590823766667,
+      "steps": 206,
+      "examples": 3292,
+      "skipped": 0
+    },
+    "routed/pass3": {
+      "val_pairs": {
+        "P-C": 6,
+        "P-V": 406,
+        "P-B": 126,
+        "P-R": 24
+      },
+      "test_pairs": {
+        "P-C": 6,
+        "P-V": 431,
+        "P-B": 109,
+        "P-R": 18
+      },
+      "test_pair_order": 0.424645390070922,
+      "test_paired_auc": 0.4828951008500578,
+      "cwe": null,
+      "train_minutes": 3.793893812916666,
+      "steps": 293,
+      "examples": 4683,
+      "skipped": 759
+    },
+    "base": {
+      "val_pairs": {
+        "P-C": 0,
+        "P-V": 562,
+        "P-B": 0,
+        "P-R": 0
+      },
+      "test_pairs": {
+        "P-C": 0,
+        "P-V": 564,
+        "P-B": 0,
+        "P-R": 0
+      },
+      "test_pair_order": 0.43351063829787234,
+      "test_paired_auc": 0.47921067853729693
+    }
+  },
+  "routing": {
+    "pass1": {
+      "projections": 196,
+      "functions": 256,
+      "min_share": 0.02718451336063975,
+      "max_share": 0.36085031118676525,
+      "uniform_share": 0.125,
+      "mean_normalized_entropy": 0.9920518690226029,
+      "min_normalized_entropy": 0.8965350985527039,
+      "dead_expert_slots": 0
+    },
+    "pass3": {
+      "projections": 196,
+      "functions": 256,
+      "min_share": 0.0013143429615050447,
+      "max_share": 0.37223389541996915,
+      "uniform_share": 0.125,
+      "mean_normalized_entropy": 0.9860734690208824,
+      "min_normalized_entropy": 0.8737509250640869,
+      "dead_expert_slots": 0
+    }
+  },
+  "unixcoder_reference": {
+    "auc": 0.8244,
+    "ap": 0.1666,
+    "recall_at_1pct_fpr": 0.1727,
+    "f1_at_0_5": 0.2284,
+    "pair_order": 0.4326
+  },
+  "moe_tests": "18 passed, 1 skipped, 1 deselected, 5 subtests passed in 11.00s"
+}

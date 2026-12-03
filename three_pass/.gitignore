@@ -1,0 +1,3 @@
+# The repository ignores *.safetensors; these adapters are tracked with Git LFS (see .gitattributes).
+!weights/**/*.safetensors
+__pycache__/

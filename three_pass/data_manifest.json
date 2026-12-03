@@ -1,0 +1,258 @@
+{
+  "cwe": {
+    "test": {
+      "distribution": {
+        "CWE-119": 3,
+        "CWE-120": 1,
+        "CWE-125": 4,
+        "CWE-189": 2,
+        "CWE-190": 1,
+        "CWE-20": 6,
+        "CWE-310": 1,
+        "CWE-327": 1,
+        "CWE-362": 1,
+        "CWE-400": 1,
+        "CWE-404": 1,
+        "CWE-416": 3,
+        "CWE-476": 3,
+        "CWE-59": 1,
+        "CWE-617": 2,
+        "CWE-703": 1,
+        "CWE-770": 1,
+        "CWE-79": 1,
+        "CWE-835": 1,
+        "CWE-89": 1
+      },
+      "missing": 660,
+      "multi_label": 1,
+      "single_label": 34,
+      "vulnerable_rows": 695
+    },
+    "train": {
+      "distribution": {
+        "CWE-1021": 1,
+        "CWE-119": 508,
+        "CWE-120": 15,
+        "CWE-121": 1,
+        "CWE-125": 283,
+        "CWE-129": 3,
+        "CWE-134": 1,
+        "CWE-16": 1,
+        "CWE-17": 13,
+        "CWE-172": 2,
+        "CWE-189": 129,
+        "CWE-19": 9,
+        "CWE-190": 80,
+        "CWE-191": 3,
+        "CWE-193": 1,
+        "CWE-20": 300,
+        "CWE-200": 220,
+        "CWE-203": 3,
+        "CWE-209": 1,
+        "CWE-22": 16,
+        "CWE-252": 1,
+        "CWE-254": 14,
+        "CWE-255": 1,
+        "CWE-264": 134,
+        "CWE-269": 5,
+        "CWE-284": 31,
+        "CWE-285": 4,
+        "CWE-287": 9,
+        "CWE-290": 1,
+        "CWE-295": 4,
+        "CWE-310": 39,
+        "CWE-311": 1,
+        "CWE-320": 8,
+        "CWE-326": 4,
+        "CWE-327": 4,
+        "CWE-331": 1,
+        "CWE-345": 1,
+        "CWE-347": 5,
+        "CWE-352": 1,
+        "CWE-354": 2,
+        "CWE-361": 1,
+        "CWE-362": 64,
+        "CWE-369": 30,
+        "CWE-388": 4,
+        "CWE-399": 143,
+        "CWE-400": 15,
+        "CWE-404": 4,
+        "CWE-415": 36,
+        "CWE-416": 115,
+        "CWE-426": 1,
+        "CWE-444": 1,
+        "CWE-476": 110,
+        "CWE-502": 2,
+        "CWE-532": 2,
+        "CWE-59": 14,
+        "CWE-601": 1,
+        "CWE-611": 2,
+        "CWE-613": 1,
+        "CWE-617": 10,
+        "CWE-664": 1,
+        "CWE-665": 3,
+        "CWE-667": 2,
+        "CWE-668": 1,
+        "CWE-674": 4,
+        "CWE-682": 1,
+        "CWE-693": 2,
+        "CWE-703": 3,
+        "CWE-704": 9,
+        "CWE-732": 4,
+        "CWE-74": 1,
+        "CWE-754": 5,
+        "CWE-755": 2,
+        "CWE-77": 3,
+        "CWE-770": 4,
+        "CWE-772": 36,
+        "CWE-78": 9,
+        "CWE-787": 69,
+        "CWE-79": 15,
+        "CWE-824": 3,
+        "CWE-834": 10,
+        "CWE-835": 22,
+        "CWE-862": 4,
+        "CWE-89": 4,
+        "CWE-908": 1,
+        "CWE-909": 2,
+        "CWE-918": 1,
+        "CWE-93": 1,
+        "CWE-94": 4
+      },
+      "missing": 2936,
+      "multi_label": 4,
+      "single_label": 2634,
+      "vulnerable_rows": 5574
+    },
+    "validation": {
+      "distribution": {
+        "CWE-119": 3,
+        "CWE-120": 7,
+        "CWE-125": 2,
+        "CWE-189": 3,
+        "CWE-190": 2,
+        "CWE-20": 3,
+        "CWE-200": 3,
+        "CWE-203": 1,
+        "CWE-254": 1,
+        "CWE-264": 2,
+        "CWE-276": 1,
+        "CWE-287": 1,
+        "CWE-310": 2,
+        "CWE-399": 1,
+        "CWE-401": 1,
+        "CWE-415": 1,
+        "CWE-416": 2,
+        "CWE-476": 4,
+        "CWE-617": 1,
+        "CWE-681": 1,
+        "CWE-78": 1,
+        "CWE-787": 5,
+        "CWE-908": 1
+      },
+      "missing": 650,
+      "multi_label": 0,
+      "single_label": 49,
+      "vulnerable_rows": 699
+    }
+  },
+  "dataset": "PrimeVul original release",
+  "full_split_counts": {
+    "test": {
+      "benign": 25216,
+      "rows": 25911,
+      "vulnerable": 695
+    },
+    "train": {
+      "benign": 178853,
+      "rows": 184427,
+      "vulnerable": 5574
+    },
+    "validation": {
+      "benign": 24731,
+      "rows": 25430,
+      "vulnerable": 699
+    }
+  },
+  "leakage": {
+    "exact_code_overlap_counts": {
+      "train__test": 0,
+      "train__validation": 0,
+      "validation__test": 0
+    },
+    "idx_overlap_counts": {
+      "train__test": 0,
+      "train__validation": 0,
+      "validation__test": 0
+    }
+  },
+  "paired_split_counts": {
+    "test": {
+      "pairs": 564,
+      "rows": 1128
+    },
+    "train": {
+      "pairs": 4354,
+      "rows": 8708
+    },
+    "validation": {
+      "pairs": 562,
+      "rows": 1124
+    }
+  },
+  "prepared_shards": {
+    "pass1_test": 25911,
+    "pass1_test_paired": 1128,
+    "pass1_train": 22296,
+    "pass1_train_paired": 8708,
+    "pass1_validation": 25430,
+    "pass1_validation_paired": 1124,
+    "pass2_review_32": 32,
+    "pass2_test": 34,
+    "pass2_train": 3292,
+    "pass2_validation": 49,
+    "pass3_test": 564,
+    "pass3_train": 5442,
+    "pass3_validation": 562
+  },
+  "sampling": {
+    "pass1_benign_to_vulnerable_ratio": 3,
+    "pass2_replay_fraction": 0.2,
+    "pass3_replay_fraction": 0.2,
+    "repair_cwe_dropout_fraction": 0.2
+  },
+  "schema_version": 1,
+  "seed": 123456,
+  "sources": {
+    "test": {
+      "path": "primevul_test.jsonl",
+      "rows": 25911,
+      "sha256": "7f0db8408bdd614f7eb8b4df145d7bc7dbfda0243f7a29c7caa6f89b9a756245"
+    },
+    "test_paired": {
+      "path": "primevul_test_paired.jsonl",
+      "rows": 1128,
+      "sha256": "54a16a5ab663d11d1ffa5f48a98b0f996e82ee85f48a2b999334f6c1a7d96e41"
+    },
+    "train": {
+      "path": "primevul_train.jsonl",
+      "rows": 184427,
+      "sha256": "9fea452f1b7c7ffafb28d6131789f722ad820c1032d3bcd90b7fc17da3d9b117"
+    },
+    "train_paired": {
+      "path": "primevul_train_paired.jsonl",
+      "rows": 8708,
+      "sha256": "22d2f27ffda164d7de81f870f6a4907c66df2338f6a9fd01ee2300d7fb34f965"
+    },
+    "validation": {
+      "path": "primevul_valid.jsonl",
+      "rows": 25430,
+      "sha256": "56b91474fb7d75b313013766e0f5d1d8150c98e70961cf2b26df93875e87fb27"
+    },
+    "validation_paired": {
+      "path": "primevul_valid_paired.jsonl",
+      "rows": 1124,
+      "sha256": "33b18631d7b5c075ee143527176fddf2180648901ed40952553d99f744c6c74f"
+    }
+  }
+}
