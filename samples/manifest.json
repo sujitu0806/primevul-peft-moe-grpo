@@ -1,0 +1,77 @@
+{
+  "dataset": "PrimeVul original release",
+  "split": "validation",
+  "source_mirror": "https://raw.githubusercontent.com/timothee-chauvin/PrimeVul-assets-on-github/main",
+  "unfiltered_file": "primevul_valid.jsonl",
+  "paired_file": "primevul_valid_paired.jsonl",
+  "unfiltered": [
+    {
+      "idx": 197460,
+      "target": 1,
+      "label": "vulnerable",
+      "project": "tensorflow",
+      "commit_id": "7c8cc4ec69cd348e44ad6a2699057ca88faad3e5",
+      "cwe": null,
+      "hash": 242700938325897026893971319335076679091,
+      "lines": 6,
+      "file": "unfiltered/01_tensorflow_tflite_int_array_create.c"
+    },
+    {
+      "idx": 224792,
+      "target": 0,
+      "label": "benign",
+      "project": "linux",
+      "commit_id": "bcd0f93353326954817a4f9fa55ec57fb38acbb0",
+      "cwe": null,
+      "hash": 150511887667390885104189329542277196993,
+      "lines": 7,
+      "file": "unfiltered/02_linux_pipe_destruct.c"
+    },
+    {
+      "idx": 214338,
+      "target": 1,
+      "label": "vulnerable",
+      "project": "redis",
+      "commit_id": "9824fe3e392caa04dc1b4071886e9ac402dd6d95",
+      "cwe": null,
+      "hash": 138171907679216734515234607670820372374,
+      "lines": 8,
+      "file": "unfiltered/03_redis_zmalloc_size.c"
+    },
+    {
+      "idx": 224924,
+      "target": 0,
+      "label": "benign",
+      "project": "contiki-ng",
+      "commit_id": "12c824386ab60de757de5001974d73b32e19ad71",
+      "cwe": null,
+      "hash": 167678020062830429348641845366736806345,
+      "lines": 11,
+      "file": "unfiltered/04_contiki_snmp_ber_decode_type.c"
+    }
+  ],
+  "pair": [
+    {
+      "idx": 217239,
+      "target": 1,
+      "label": "vulnerable",
+      "project": "serenity",
+      "commit_id": "c9f25bca048443e317f1994ba9b106f2386688c3",
+      "cwe": "CWE-120",
+      "hash": 267515062059261157996667906553021221826,
+      "lines": 9,
+      "file": "pair/vulnerable.c"
+    },
+    {
+      "idx": 519174,
+      "target": 0,
+      "label": "benign",
+      "project": "serenity",
+      "commit_id": "c9f25bca048443e317f1994ba9b106f2386688c3",
+      "cwe": "CWE-120",
+      "hash": 241191260041407383507436626312122244727,
+      "lines": 10,
+      "file": "pair/benign.c"
+    }
+  ]
+}
