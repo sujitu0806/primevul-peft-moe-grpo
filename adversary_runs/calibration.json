@@ -1,0 +1,425 @@
+{
+ "pairs_scanned": 986,
+ "benign_scanned": 1500,
+ "parse_rate": {
+  "vulnerable": 0.8022312373225152,
+  "patched": 0.7728194726166329,
+  "benign": 0.818,
+  "benign_c": 0.4533333333333333
+ },
+ "emitted_cwes": {
+  "CWE-120": 407,
+  "CWE-398": 318,
+  "CWE-119": 255,
+  "CWE-126": 198,
+  "CWE-563": 155,
+  "CWE-20": 69,
+  "CWE-362": 42,
+  "CWE-134": 36,
+  "CWE-571": 31,
+  "CWE-190": 30,
+  "CWE-570": 20,
+  "CWE-457": 16,
+  "CWE-561": 15,
+  "CWE-783": 13,
+  "CWE-467": 12,
+  "CWE-758": 10,
+  "CWE-686": 10,
+  "CWE-704": 9,
+  "CWE-807": 9,
+  "CWE-476": 8,
+  "CWE-665": 8,
+  "CWE-78": 4,
+  "CWE-327": 4,
+  "CWE-391": 3,
+  "CWE-252": 3,
+  "CWE-197": 2,
+  "CWE-628": 2,
+  "CWE-195": 2,
+  "CWE-377": 2,
+  "CWE-595": 2,
+  "CWE-401": 1,
+  "CWE-587": 1
+ },
+ "top_rules": {
+  "flawfinder:memcpy:CWE-120": 610,
+  "flawfinder:strlen:CWE-126": 497,
+  "cppcheck:variableScope:CWE-398": 452,
+  "flawfinder:char:CWE-119": 357,
+  "flawfinder:getc:CWE-120": 273,
+  "flawfinder:getc:CWE-20": 273,
+  "cppcheck:unreadVariable:CWE-563": 265,
+  "flawfinder:strcpy:CWE-120": 165,
+  "cppcheck:cstyleCast:CWE-398": 125,
+  "flawfinder:read:CWE-120": 116,
+  "flawfinder:read:CWE-20": 116,
+  "cppcheck:shadowVariable:CWE-398": 111,
+  "flawfinder:strncpy:CWE-120": 80,
+  "flawfinder:sprintf:CWE-120": 62,
+  "cppcheck:invalidPointerCast:CWE-704": 60,
+  "flawfinder:atoi:CWE-190": 58,
+  "cppcheck:knownConditionTrueFalse:CWE-571": 52,
+  "cppcheck:constParameter:CWE-398": 39,
+  "cppcheck:unusedVariable:CWE-563": 36,
+  "flawfinder:strncat:CWE-120": 30,
+  "cppcheck:clarifyCalculation:CWE-783": 26,
+  "cppcheck:invalidPrintfArgType_sint:CWE-686": 24,
+  "flawfinder:snprintf:CWE-134": 24,
+  "flawfinder:fopen:CWE-362": 20,
+  "flawfinder:sscanf:CWE-120": 20,
+  "cppcheck:uninitvar:CWE-457": 16,
+  "flawfinder:fgetc:CWE-120": 16,
+  "flawfinder:fgetc:CWE-20": 16,
+  "flawfinder:open:CWE-362": 16,
+  "flawfinder:sscanf:CWE-20": 15,
+  "cppcheck:arithOperationsOnVoidPointer:CWE-467": 14,
+  "cppcheck:knownConditionTrueFalse:CWE-570": 14,
+  "flawfinder:strcat:CWE-120": 14,
+  "flawfinder:access:CWE-362": 12,
+  "flawfinder:getenv:CWE-807": 11,
+  "flawfinder:getenv:CWE-20": 11,
+  "cppcheck:duplicateExpression:CWE-398": 10,
+  "cppcheck:redundantInitialization:CWE-563": 10,
+  "cppcheck:redundantAssignment:CWE-563": 10,
+  "flawfinder:mismatch:CWE-126": 10,
+  "cppcheck:nullPointerRedundantCheck:CWE-476": 9,
+  "cppcheck:unreachableCode:CWE-561": 9,
+  "cppcheck:unusedStructMember:CWE-563": 9,
+  "flawfinder:fscanf:CWE-120": 9,
+  "cppcheck:missingReturn:CWE-758": 8,
+  "cppcheck:unassignedVariable:CWE-665": 8,
+  "cppcheck:legacyUninitvar:CWE-457": 8,
+  "cppcheck:redundantContinue:CWE-561": 8,
+  "flawfinder:equal:CWE-126": 8,
+  "cppcheck:unsignedLessThanZero:CWE-570": 7,
+  "flawfinder:vsnprintf:CWE-134": 7,
+  "cppcheck:invalidTestForOverflow:CWE-391": 7,
+  "cppcheck:ignoredReturnValue:CWE-252": 7,
+  "cppcheck:invalidPrintfArgType_uint:CWE-686": 7,
+  "flawfinder:chown:CWE-362": 7,
+  "flawfinder:sprintf:CWE-134": 6,
+  "cppcheck:unusedLabel:CWE-398": 6,
+  "cppcheck:shadowArgument:CWE-398": 5,
+  "cppcheck:constVariable:CWE-398": 5,
+  "flawfinder:crypt:CWE-327": 5
+ },
+ "per_cwe": {
+  "CWE-22": {
+   "aliases": [
+    "CWE-22"
+   ],
+   "attackable": false,
+   "train_pairs": 13,
+   "train_pairs_both_parse": 10,
+   "vuln_flagged_rate": 0.0,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-78": {
+   "aliases": [
+    "CWE-78"
+   ],
+   "attackable": true,
+   "train_pairs": 9,
+   "train_pairs_both_parse": 4,
+   "vuln_flagged_rate": 0.0,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0016299918500407497
+  },
+  "CWE-119": {
+   "aliases": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-125",
+    "CWE-787",
+    "CWE-788"
+   ],
+   "attackable": true,
+   "train_pairs": 401,
+   "train_pairs_both_parse": 300,
+   "vuln_flagged_rate": 0.3466666666666667,
+   "pair_diff_rate": 0.043333333333333335,
+   "pair_diff_n": 13,
+   "benign_flag_rate": 0.11491442542787286
+  },
+  "CWE-120": {
+   "aliases": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-785"
+   ],
+   "attackable": true,
+   "train_pairs": 13,
+   "train_pairs_both_parse": 10,
+   "vuln_flagged_rate": 0.6,
+   "pair_diff_rate": 0.1,
+   "pair_diff_n": 1,
+   "benign_flag_rate": 0.11491442542787286
+  },
+  "CWE-125": {
+   "aliases": [
+    "CWE-119",
+    "CWE-125",
+    "CWE-126"
+   ],
+   "attackable": true,
+   "train_pairs": 199,
+   "train_pairs_both_parse": 166,
+   "vuln_flagged_rate": 0.1686746987951807,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.08149959250203749
+  },
+  "CWE-134": {
+   "aliases": [
+    "CWE-134"
+   ],
+   "attackable": true,
+   "train_pairs": 1,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.007334963325183374
+  },
+  "CWE-190": {
+   "aliases": [
+    "CWE-190"
+   ],
+   "attackable": true,
+   "train_pairs": 62,
+   "train_pairs_both_parse": 49,
+   "vuln_flagged_rate": 0.02040816326530612,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.004074979625101874
+  },
+  "CWE-327": {
+   "aliases": [
+    "CWE-327",
+    "CWE-328"
+   ],
+   "attackable": true,
+   "train_pairs": 3,
+   "train_pairs_both_parse": 3,
+   "vuln_flagged_rate": 0.0,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0016299918500407497
+  },
+  "CWE-328": {
+   "aliases": [
+    "CWE-327",
+    "CWE-328"
+   ],
+   "attackable": true,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0016299918500407497
+  },
+  "CWE-330": {
+   "aliases": [
+    "CWE-330",
+    "CWE-338"
+   ],
+   "attackable": false,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-338": {
+   "aliases": [
+    "CWE-330",
+    "CWE-338"
+   ],
+   "attackable": false,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-369": {
+   "aliases": [
+    "CWE-369"
+   ],
+   "attackable": false,
+   "train_pairs": 20,
+   "train_pairs_both_parse": 15,
+   "vuln_flagged_rate": 0.0,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-377": {
+   "aliases": [
+    "CWE-377"
+   ],
+   "attackable": true,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-401": {
+   "aliases": [
+    "CWE-401"
+   ],
+   "attackable": true,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-415": {
+   "aliases": [
+    "CWE-415",
+    "CWE-416"
+   ],
+   "attackable": false,
+   "train_pairs": 20,
+   "train_pairs_both_parse": 17,
+   "vuln_flagged_rate": 0.0,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-416": {
+   "aliases": [
+    "CWE-415",
+    "CWE-416"
+   ],
+   "attackable": false,
+   "train_pairs": 92,
+   "train_pairs_both_parse": 73,
+   "vuln_flagged_rate": 0.0,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-457": {
+   "aliases": [
+    "CWE-457"
+   ],
+   "attackable": true,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0016299918500407497
+  },
+  "CWE-476": {
+   "aliases": [
+    "CWE-476"
+   ],
+   "attackable": true,
+   "train_pairs": 95,
+   "train_pairs_both_parse": 73,
+   "vuln_flagged_rate": 0.0136986301369863,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0016299918500407497
+  },
+  "CWE-477": {
+   "aliases": [
+    "CWE-477"
+   ],
+   "attackable": false,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-562": {
+   "aliases": [
+    "CWE-562"
+   ],
+   "attackable": false,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-676": {
+   "aliases": [
+    "CWE-676"
+   ],
+   "attackable": false,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-775": {
+   "aliases": [
+    "CWE-775"
+   ],
+   "attackable": false,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-787": {
+   "aliases": [
+    "CWE-119",
+    "CWE-787",
+    "CWE-788"
+   ],
+   "attackable": true,
+   "train_pairs": 57,
+   "train_pairs_both_parse": 41,
+   "vuln_flagged_rate": 0.0975609756097561,
+   "pair_diff_rate": 0.024390243902439025,
+   "pair_diff_n": 1,
+   "benign_flag_rate": 0.05541972290138549
+  },
+  "CWE-798": {
+   "aliases": [
+    "CWE-798"
+   ],
+   "attackable": false,
+   "train_pairs": 0,
+   "train_pairs_both_parse": 0,
+   "vuln_flagged_rate": null,
+   "pair_diff_rate": null,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  },
+  "CWE-908": {
+   "aliases": [
+    "CWE-908"
+   ],
+   "attackable": false,
+   "train_pairs": 1,
+   "train_pairs_both_parse": 1,
+   "vuln_flagged_rate": 0.0,
+   "pair_diff_rate": 0.0,
+   "pair_diff_n": 0,
+   "benign_flag_rate": 0.0
+  }
+ },
+ "cppcheck": "Cppcheck 2.10"
+}
