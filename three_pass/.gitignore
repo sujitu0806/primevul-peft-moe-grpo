@@ -1,0 +1,2 @@
+# Only configuration and model cards are tracked on main.
+__pycache__/

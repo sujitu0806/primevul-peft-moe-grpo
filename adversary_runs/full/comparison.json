@@ -1,0 +1,752 @@
+{
+ "scopes": {
+  "all": null,
+  "cwe_labeled": "any",
+  "rl_trained_cwes": [
+   "CWE-119",
+   "CWE-120",
+   "CWE-125",
+   "CWE-134",
+   "CWE-190",
+   "CWE-22",
+   "CWE-327",
+   "CWE-328",
+   "CWE-330",
+   "CWE-338",
+   "CWE-369",
+   "CWE-377",
+   "CWE-401",
+   "CWE-415",
+   "CWE-416",
+   "CWE-457",
+   "CWE-476",
+   "CWE-477",
+   "CWE-562",
+   "CWE-676",
+   "CWE-775",
+   "CWE-78",
+   "CWE-787",
+   "CWE-798",
+   "CWE-908"
+  ],
+  "sast_attackable": [
+   "CWE-119",
+   "CWE-120",
+   "CWE-125",
+   "CWE-134",
+   "CWE-190",
+   "CWE-327",
+   "CWE-328",
+   "CWE-377",
+   "CWE-401",
+   "CWE-457",
+   "CWE-476",
+   "CWE-78",
+   "CWE-787"
+  ],
+  "sast_verifiable": [
+   "CWE-119",
+   "CWE-120",
+   "CWE-125"
+  ]
+ },
+ "sast_verifiable_rule": "Fixed from training data before any RL model was scored: allowlisted CWEs a pinned tool can emit\n    (attackable) AND that the tools flag on the real vulnerable member of >= min_pairs TRAIN pairs at least\n    min_rate of the time. (A first rule, vulnerable flagged more than its patch in >= 20% of pairs, selected no\n    CWE at all: the best was CWE-120 at 10%.)",
+ "test": {
+  "all": {
+   "positives": 695,
+   "negatives": 25216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8355914253368879,
+     "ap": 0.14445573339044487,
+     "recall_at_0_5": 0.1410071942446043,
+     "fpr_at_0_5": 0.014038705583756346
+    },
+    "control": {
+     "auc": 0.7975801877533506,
+     "ap": 0.12522077040912669,
+     "recall_at_0_5": 0.20575539568345325,
+     "fpr_at_0_5": 0.026491116751269035
+    },
+    "adversarial": {
+     "auc": 0.8059960217105503,
+     "ap": 0.10804925501717802,
+     "recall_at_0_5": 0.5755395683453237,
+     "fpr_at_0_5": 0.1438372461928934
+    },
+    "base": {
+     "auc": 0.7630293544352336,
+     "ap": 0.0692177985118812,
+     "recall_at_0_5": 1.0,
+     "fpr_at_0_5": 0.9974222715736041
+    },
+    "routed-pass3": {
+     "auc": 0.8317545614523609,
+     "ap": 0.12992215128216747,
+     "recall_at_0_5": 0.781294964028777,
+     "fpr_at_0_5": 0.261302347715736
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.0035319872274769846,
+    0.020973282921885817
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.03862466633609356,
+    -0.021024440203547917
+   ]
+  },
+  "cwe_labeled": {
+   "positives": 35,
+   "negatives": 25216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8298852202683104,
+     "ap": 0.011133907776391509,
+     "recall_at_0_5": 0.11428571428571428,
+     "fpr_at_0_5": 0.014038705583756346
+    },
+    "control": {
+     "auc": 0.805839829586657,
+     "ap": 0.00798590510609227,
+     "recall_at_0_5": 0.22857142857142856,
+     "fpr_at_0_5": 0.026491116751269035
+    },
+    "adversarial": {
+     "auc": 0.8320023567802756,
+     "ap": 0.007130805980533003,
+     "recall_at_0_5": 0.6571428571428571,
+     "fpr_at_0_5": 0.1438372461928934
+    },
+    "base": {
+     "auc": 0.7956399564902102,
+     "ap": 0.004556861106805705,
+     "recall_at_0_5": 1.0,
+     "fpr_at_0_5": 0.9974222715736041
+    },
+    "routed-pass3": {
+     "auc": 0.818971514684554,
+     "ap": 0.008315343122062235,
+     "recall_at_0_5": 0.8,
+     "fpr_at_0_5": 0.261302347715736
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.03285414022842633,
+    0.08675006515137774
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.04093006424492388,
+    0.04465533504804211
+   ]
+  },
+  "rl_trained_cwes": {
+   "positives": 16,
+   "negatives": 25216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8535404108502538,
+     "ap": 0.011995748524215883,
+     "recall_at_0_5": 0.1875,
+     "fpr_at_0_5": 0.014038705583756346
+    },
+    "control": {
+     "auc": 0.8099606896414975,
+     "ap": 0.007169008019755147,
+     "recall_at_0_5": 0.375,
+     "fpr_at_0_5": 0.026491116751269035
+    },
+    "adversarial": {
+     "auc": 0.8630792453204315,
+     "ap": 0.0048801987259208856,
+     "recall_at_0_5": 0.75,
+     "fpr_at_0_5": 0.1438372461928934
+    },
+    "base": {
+     "auc": 0.7656225214149747,
+     "ap": 0.0018374170932113768,
+     "recall_at_0_5": 1.0,
+     "fpr_at_0_5": 0.9974222715736041
+    },
+    "routed-pass3": {
+     "auc": 0.8388771018401016,
+     "ap": 0.009473422734505538,
+     "recall_at_0_5": 0.75,
+     "fpr_at_0_5": 0.261302347715736
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.025371756771494267,
+    0.1508040839645463
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.030408613330821743,
+    0.05328090299809649
+   ]
+  },
+  "sast_attackable": {
+   "positives": 13,
+   "negatives": 25216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8534355476376415,
+     "ap": 0.013021185745926828,
+     "recall_at_0_5": 0.23076923076923078,
+     "fpr_at_0_5": 0.014038705583756346
+    },
+    "control": {
+     "auc": 0.8184333512299883,
+     "ap": 0.007155050088231466,
+     "recall_at_0_5": 0.46153846153846156,
+     "fpr_at_0_5": 0.026491116751269035
+    },
+    "adversarial": {
+     "auc": 0.8529093249707146,
+     "ap": 0.0047817576627377295,
+     "recall_at_0_5": 0.6923076923076923,
+     "fpr_at_0_5": 0.1438372461928934
+    },
+    "base": {
+     "auc": 0.7629725327020696,
+     "ap": 0.0015590846268427685,
+     "recall_at_0_5": 1.0,
+     "fpr_at_0_5": 0.9974222715736041
+    },
+    "routed-pass3": {
+     "auc": 0.8392305861967981,
+     "ap": 0.009729970859816691,
+     "recall_at_0_5": 0.7692307692307693,
+     "fpr_at_0_5": 0.261302347715736
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.027733116641448684,
+    0.12394263562817266
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.03021288376122611,
+    0.033815945614506
+   ]
+  },
+  "sast_verifiable": {
+   "positives": 8,
+   "negatives": 25216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.9120548461294417,
+     "ap": 0.018130532979124713,
+     "recall_at_0_5": 0.375,
+     "fpr_at_0_5": 0.014038705583756346
+    },
+    "control": {
+     "auc": 0.8569682939403553,
+     "ap": 0.005934832083681238,
+     "recall_at_0_5": 0.5,
+     "fpr_at_0_5": 0.026491116751269035
+    },
+    "adversarial": {
+     "auc": 0.9267825983502538,
+     "ap": 0.004441141059770272,
+     "recall_at_0_5": 0.875,
+     "fpr_at_0_5": 0.1438372461928934
+    },
+    "base": {
+     "auc": 0.8310299016497462,
+     "ap": 0.0013239864129716413,
+     "recall_at_0_5": 1.0,
+     "fpr_at_0_5": 0.9974222715736041
+    },
+    "routed-pass3": {
+     "auc": 0.898665529822335,
+     "ap": 0.014008376697495575,
+     "recall_at_0_5": 0.75,
+     "fpr_at_0_5": 0.261302347715736
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.011698239708915061,
+    0.21659895998572332
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.015518978525539354,
+    0.05891565623017128
+   ]
+  }
+ },
+ "validation_cwe": {
+  "cwe_labeled": {
+   "positives": 49,
+   "negatives": 5000,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8085795918367347,
+     "ap": 0.061343141148064766,
+     "recall_at_0_5": 0.14285714285714285,
+     "fpr_at_0_5": 0.0106
+    },
+    "control": {
+     "auc": 0.8048571428571428,
+     "ap": 0.06067223775180744,
+     "recall_at_0_5": 0.16326530612244897,
+     "fpr_at_0_5": 0.0222
+    },
+    "adversarial": {
+     "auc": 0.8266673469387755,
+     "ap": 0.07196224432770505,
+     "recall_at_0_5": 0.6326530612244898,
+     "fpr_at_0_5": 0.1432
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.016049846938775484,
+    0.05722647959183674
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.02232454081632655,
+    0.0580649999999999
+   ]
+  },
+  "rl_trained_cwes": {
+   "positives": 29,
+   "negatives": 5000,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8183965517241379,
+     "ap": 0.035116197924850164,
+     "recall_at_0_5": 0.13793103448275862,
+     "fpr_at_0_5": 0.0106
+    },
+    "control": {
+     "auc": 0.8449896551724138,
+     "ap": 0.03802015285152688,
+     "recall_at_0_5": 0.13793103448275862,
+     "fpr_at_0_5": 0.0222
+    },
+    "adversarial": {
+     "auc": 0.847451724137931,
+     "ap": 0.03816547517890029,
+     "recall_at_0_5": 0.6206896551724138,
+     "fpr_at_0_5": 0.1432
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.04086293103448273,
+    0.045870603448275774
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.014888879310344829,
+    0.07087103448275853
+   ]
+  },
+  "sast_attackable": {
+   "positives": 25,
+   "negatives": 5000,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.822304,
+     "ap": 0.036832192141197845,
+     "recall_at_0_5": 0.16,
+     "fpr_at_0_5": 0.0106
+    },
+    "control": {
+     "auc": 0.868376,
+     "ap": 0.04075509570033162,
+     "recall_at_0_5": 0.16,
+     "fpr_at_0_5": 0.0222
+    },
+    "adversarial": {
+     "auc": 0.885188,
+     "ap": 0.04188210941982971,
+     "recall_at_0_5": 0.72,
+     "fpr_at_0_5": 0.1432
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.018808700000000043,
+    0.053798599999999946
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    0.028765799999999918,
+    0.09980209999999999
+   ]
+  },
+  "sast_verifiable": {
+   "positives": 12,
+   "negatives": 5000,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8229916666666667,
+     "ap": 0.010543043217577652,
+     "recall_at_0_5": 0.0,
+     "fpr_at_0_5": 0.0106
+    },
+    "control": {
+     "auc": 0.8696333333333334,
+     "ap": 0.011438978211509687,
+     "recall_at_0_5": 0.08333333333333333,
+     "fpr_at_0_5": 0.0222
+    },
+    "adversarial": {
+     "auc": 0.9114083333333334,
+     "ap": 0.015354297372440243,
+     "recall_at_0_5": 0.75,
+     "fpr_at_0_5": 0.1432
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    0.0008639583333333508,
+    0.09405354166666663
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    0.03433000000000005,
+    0.1399510416666667
+   ]
+  }
+ },
+ "pooled_cwe": {
+  "cwe_labeled": {
+   "positives": 84,
+   "negatives": 30216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8172532764098491,
+     "ap": 0.01605137836608081,
+     "recall_at_0_5": 0.13095238095238096,
+     "fpr_at_0_5": 0.013469684935133704
+    },
+    "control": {
+     "auc": 0.8029101185748326,
+     "ap": 0.015008557761269345,
+     "recall_at_0_5": 0.19047619047619047,
+     "fpr_at_0_5": 0.025781043155943872
+    },
+    "adversarial": {
+     "auc": 0.8294533328290278,
+     "ap": 0.015520875949544842,
+     "recall_at_0_5": 0.6428571428571429,
+     "fpr_at_0_5": 0.14373179772306063
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.006292683748439898,
+    0.06192139315184647
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.016861676287870254,
+    0.041452809612062956
+   ]
+  },
+  "rl_trained_cwes": {
+   "positives": 45,
+   "negatives": 30216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8310957402994734,
+     "ap": 0.01107542276735374,
+     "recall_at_0_5": 0.15555555555555556,
+     "fpr_at_0_5": 0.013469684935133704
+    },
+    "control": {
+     "auc": 0.8304481805077516,
+     "ap": 0.010156120858302567,
+     "recall_at_0_5": 0.2222222222222222,
+     "fpr_at_0_5": 0.025781043155943872
+    },
+    "adversarial": {
+     "auc": 0.8540081781543258,
+     "ap": 0.008823072468464624,
+     "recall_at_0_5": 0.6666666666666666,
+     "fpr_at_0_5": 0.14373179772306063
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.01456300745741772,
+    0.06720668593533957
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    -0.011630482746447809,
+    0.05520991454122908
+   ]
+  },
+  "sast_attackable": {
+   "positives": 38,
+   "negatives": 30216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8329514338865432,
+     "ap": 0.011322251480598941,
+     "recall_at_0_5": 0.18421052631578946,
+     "fpr_at_0_5": 0.013469684935133704
+    },
+    "control": {
+     "auc": 0.8492154731546897,
+     "ap": 0.010369551723681513,
+     "recall_at_0_5": 0.2631578947368421,
+     "fpr_at_0_5": 0.025781043155943872
+    },
+    "adversarial": {
+     "auc": 0.8741351741147946,
+     "ap": 0.009084776943752192,
+     "recall_at_0_5": 0.7105263157894737,
+     "fpr_at_0_5": 0.14373179772306063
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    -0.009959443323857684,
+    0.06841833099926141
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    0.01480165179131306,
+    0.06856885903947714
+   ]
+  },
+  "sast_verifiable": {
+   "positives": 20,
+   "negatives": 30216,
+   "models": {
+    "routed-pass1": {
+     "auc": 0.8593385954461212,
+     "ap": 0.008854366045459356,
+     "recall_at_0_5": 0.15,
+     "fpr_at_0_5": 0.013469684935133704
+    },
+    "control": {
+     "auc": 0.862921134498279,
+     "ap": 0.004854842337072491,
+     "recall_at_0_5": 0.25,
+     "fpr_at_0_5": 0.025781043155943872
+    },
+    "adversarial": {
+     "auc": 0.9166939700820758,
+     "ap": 0.00503092728497589,
+     "recall_at_0_5": 0.8,
+     "fpr_at_0_5": 0.14373179772306063
+    }
+   },
+   "adversarial_minus_control_auc_95ci": [
+    0.008531448570293932,
+    0.11958684968228758
+   ],
+   "adversarial_minus_routed-pass1_auc_95ci": [
+    0.022023245135027784,
+    0.09984838330685726
+   ]
+  }
+ },
+ "paired_test": {
+  "all": {
+   "routed-pass1": {
+    "pairs": 564,
+    "pair_correct_at_0_5": 18,
+    "vuln_scored_higher": 0.30851063829787234
+   },
+   "control": {
+    "pairs": 564,
+    "pair_correct_at_0_5": 1,
+    "vuln_scored_higher": 0.2854609929078014
+   },
+   "adversarial": {
+    "pairs": 564,
+    "pair_correct_at_0_5": 2,
+    "vuln_scored_higher": 0.34929078014184395
+   }
+  },
+  "cwe_labeled": {
+   "routed-pass1": {
+    "pairs": 28,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.2857142857142857
+   },
+   "control": {
+    "pairs": 28,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.32142857142857145
+   },
+   "adversarial": {
+    "pairs": 28,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.39285714285714285
+   }
+  },
+  "rl_trained_cwes": {
+   "routed-pass1": {
+    "pairs": 12,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.16666666666666666
+   },
+   "control": {
+    "pairs": 12,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.3333333333333333
+   },
+   "adversarial": {
+    "pairs": 12,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.5
+   }
+  },
+  "sast_attackable": {
+   "routed-pass1": {
+    "pairs": 10,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.2
+   },
+   "control": {
+    "pairs": 10,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.4
+   },
+   "adversarial": {
+    "pairs": 10,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.6
+   }
+  },
+  "sast_verifiable": {
+   "routed-pass1": {
+    "pairs": 6,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.16666666666666666
+   },
+   "control": {
+    "pairs": 6,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.5
+   },
+   "adversarial": {
+    "pairs": 6,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.5
+   }
+  }
+ },
+ "paired_val": {
+  "all": {
+   "routed-pass1": {
+    "pairs": 562,
+    "pair_correct_at_0_5": 14,
+    "vuln_scored_higher": 0.30604982206405695
+   },
+   "control": {
+    "pairs": 562,
+    "pair_correct_at_0_5": 2,
+    "vuln_scored_higher": 0.3274021352313167
+   },
+   "adversarial": {
+    "pairs": 562,
+    "pair_correct_at_0_5": 6,
+    "vuln_scored_higher": 0.36476868327402134
+   }
+  },
+  "cwe_labeled": {
+   "routed-pass1": {
+    "pairs": 45,
+    "pair_correct_at_0_5": 1,
+    "vuln_scored_higher": 0.4222222222222222
+   },
+   "control": {
+    "pairs": 45,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.3333333333333333
+   },
+   "adversarial": {
+    "pairs": 45,
+    "pair_correct_at_0_5": 1,
+    "vuln_scored_higher": 0.3111111111111111
+   }
+  },
+  "rl_trained_cwes": {
+   "routed-pass1": {
+    "pairs": 27,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.4444444444444444
+   },
+   "control": {
+    "pairs": 27,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.2962962962962963
+   },
+   "adversarial": {
+    "pairs": 27,
+    "pair_correct_at_0_5": 1,
+    "vuln_scored_higher": 0.2962962962962963
+   }
+  },
+  "sast_attackable": {
+   "routed-pass1": {
+    "pairs": 23,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.43478260869565216
+   },
+   "control": {
+    "pairs": 23,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.34782608695652173
+   },
+   "adversarial": {
+    "pairs": 23,
+    "pair_correct_at_0_5": 1,
+    "vuln_scored_higher": 0.30434782608695654
+   }
+  },
+  "sast_verifiable": {
+   "routed-pass1": {
+    "pairs": 12,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.3333333333333333
+   },
+   "control": {
+    "pairs": 12,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.16666666666666666
+   },
+   "adversarial": {
+    "pairs": 12,
+    "pair_correct_at_0_5": 0,
+    "vuln_scored_higher": 0.25
+   }
+  }
+ },
+ "attacks": {
+  "initial-attacker": {
+   "routed-pass1": {
+    "attacks": 32,
+    "detected_at_0_5": 0.0,
+    "auc_attack_vs_parent": 0.891633064516129,
+    "attack_scored_above_parent": 0.96875
+   },
+   "control": {
+    "attacks": 32,
+    "detected_at_0_5": 0.0,
+    "auc_attack_vs_parent": 0.8926411290322581,
+    "attack_scored_above_parent": 0.90625
+   },
+   "adversarial": {
+    "attacks": 32,
+    "detected_at_0_5": 1.0,
+    "auc_attack_vs_parent": 0.9934475806451613,
+    "attack_scored_above_parent": 0.96875
+   }
+  },
+  "adversarial-attacker": {
+   "routed-pass1": {
+    "attacks": 79,
+    "detected_at_0_5": 0.0,
+    "auc_attack_vs_parent": 0.7230783342505962,
+    "attack_scored_above_parent": 0.9367088607594937
+   },
+   "control": {
+    "attacks": 79,
+    "detected_at_0_5": 0.0,
+    "auc_attack_vs_parent": 0.6248394789946798,
+    "attack_scored_above_parent": 0.7088607594936709
+   },
+   "adversarial": {
+    "attacks": 79,
+    "detected_at_0_5": 0.7848101265822784,
+    "auc_attack_vs_parent": 0.9677123463584664,
+    "attack_scored_above_parent": 0.9873417721518988
+   }
+  }
+ }
+}

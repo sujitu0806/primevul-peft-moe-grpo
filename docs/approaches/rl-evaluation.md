@@ -1,6 +1,6 @@
 # Method 3: did adversarial RL improve the detector?
 
-[Experiment guide](README.md) · [Method 2 and the starting checkpoint](adapters.md) · [Evaluation artifact](https://github.com/sujitu0806/primevul-peft-moe-grpo/blob/7fb22abae850850ba4cf300e1845d784d2958794/adversary_runs/full/comparison.json)
+[Experiment guide](README.md) · [Method 2 and the starting checkpoint](adapters.md) · [Evaluation artifact](../../adversary_runs/full/comparison.json)
 
 **What was tested.** We alternated between two roles: an attacker proposed code variants, and a defender classified functions as vulnerable or benign. The defender trained on labeled PrimeVul functions and scanner-flagged variants. Those flags are provisional labels, not proof of a vulnerability. We judged the defender on real held-out functions and developer patches, not on the scanner’s verdicts.
 
