@@ -1,0 +1,60 @@
+{
+  "verified": true,
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "fingerprint": "8b0f287e50658dc0503da13a78a6a699589a2a038012e7445482121ad71ca19c",
+  "dataset_sha256": "54a16a5ab663d11d1ffa5f48a98b0f996e82ee85f48a2b999334f6c1a7d96e41",
+  "historical_metrics_sha256": "94eb456e16494743507b2bd1ea07668da287e6c1981dbf111e6d78098111fa61",
+  "scorer_cell_sha256": "8af664ff19ae7aa41e5ce90541f6d3f6b6ca9683fb368fbda789c9ae1a30fe0d",
+  "all_pairs_per_condition": 564,
+  "conditions": [
+    "zero_shot",
+    "two_shot",
+    "cot"
+  ],
+  "files": [
+    {
+      "file": "zero_shot/part-000-of-001/zero_shot.jsonl",
+      "config": "zero_shot/part-000-of-001/run_config.json",
+      "rows": 1128,
+      "sha256": "d999f863663a6fda0098906d26b33ffe2ca206821f292af5195a466080a2c88f",
+      "notebook_sha256": "3fa8b229d918738ce7c68ed3f9ad5674887e096e7e7bf6c83cc0c8ecbdc5da6c"
+    },
+    {
+      "file": "two_shot/part-000-of-001/two_shot.jsonl",
+      "config": "two_shot/part-000-of-001/run_config.json",
+      "rows": 1128,
+      "sha256": "d62b7452087130c5cdfebb7e750a2f784d54421bfcb2023013ade38bf6028beb",
+      "notebook_sha256": "3fa8b229d918738ce7c68ed3f9ad5674887e096e7e7bf6c83cc0c8ecbdc5da6c"
+    },
+    {
+      "file": "cot/part-000-of-004/cot.jsonl",
+      "config": "cot/part-000-of-004/run_config.json",
+      "rows": 282,
+      "sha256": "4d909f7207fe8b694afe5a4209b5464dbbd69ddb926de4afa65418a0bd30256c",
+      "notebook_sha256": "3fa8b229d918738ce7c68ed3f9ad5674887e096e7e7bf6c83cc0c8ecbdc5da6c"
+    },
+    {
+      "file": "cot/part-001-of-004/cot.jsonl",
+      "config": "cot/part-001-of-004/run_config.json",
+      "rows": 282,
+      "sha256": "9c67546d77b8f2403c3a5627b2fc6400c2be06732e52674caa98afa25235536d",
+      "notebook_sha256": "3fa8b229d918738ce7c68ed3f9ad5674887e096e7e7bf6c83cc0c8ecbdc5da6c"
+    },
+    {
+      "file": "cot/part-002-of-004/cot.jsonl",
+      "config": "cot/part-002-of-004/run_config.json",
+      "rows": 282,
+      "sha256": "57c88f271446c5954ccc561e2c259b14834e090918e322b25d8c09dd2312d0ea",
+      "notebook_sha256": "3fa8b229d918738ce7c68ed3f9ad5674887e096e7e7bf6c83cc0c8ecbdc5da6c"
+    },
+    {
+      "file": "cot/part-003-of-004/cot.jsonl",
+      "config": "cot/part-003-of-004/run_config.json",
+      "rows": 282,
+      "sha256": "0f1847c95ff39ea141ee01aca17990e9578298cc1d2c3cdbd5b87db33af2ac2c",
+      "notebook_sha256": "3fa8b229d918738ce7c68ed3f9ad5674887e096e7e7bf6c83cc0c8ecbdc5da6c"
+    }
+  ],
+  "note": "P-C denominator includes unparsed pairs. Function-level F1 is on parsed replies of the paired test only. Parallel wall time was not inferred."
+}

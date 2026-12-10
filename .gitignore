@@ -3,6 +3,11 @@ __pycache__/
 .pytest_cache/
 .coverage
 
+# Local environments, notebook autosaves, and desktop metadata.
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+
 # PrimeVul data, model weights, and generated run artifacts stay outside git.
 data/
 prepared/

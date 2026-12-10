@@ -1,0 +1,134 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "task": "binary vulnerability detection, inference only",
+  "split": "primevul_test_paired",
+  "functions": 1128,
+  "pairs": 564,
+  "decoding": "greedy",
+  "max_input_tokens": 8192,
+  "dataset_sha256": "54a16a5ab663d11d1ffa5f48a98b0f996e82ee85f48a2b999334f6c1a7d96e41",
+  "gpu": "NVIDIA B200",
+  "conditions": {
+    "zero_shot": {
+      "max_new_tokens": 32,
+      "complete": true,
+      "functions_saved": 1128,
+      "scored_pairs": 564,
+      "missing_pairs": 0,
+      "counts": {
+        "P-C": 0,
+        "P-V": 564,
+        "P-B": 0,
+        "P-R": 0,
+        "unparsed": 0
+      },
+      "percent_of_564_pairs": {
+        "P-C": 0.0,
+        "P-V": 100.0,
+        "P-B": 0.0,
+        "P-R": 0.0,
+        "unparsed": 0.0
+      },
+      "truncated_functions": 38,
+      "elapsed_seconds": null,
+      "function_level": {
+        "parsed": 1128,
+        "unparsed": 0,
+        "tp": 564,
+        "fp": 564,
+        "tn": 0,
+        "fn": 0,
+        "accuracy_pct": 50.0,
+        "precision_pct": 50.0,
+        "recall_pct": 100.0,
+        "f1_pct": 66.66666666666666,
+        "predicted_vulnerable": 1128
+      }
+    },
+    "two_shot": {
+      "max_new_tokens": 32,
+      "complete": true,
+      "functions_saved": 1128,
+      "scored_pairs": 564,
+      "missing_pairs": 0,
+      "counts": {
+        "P-C": 15,
+        "P-V": 451,
+        "P-B": 69,
+        "P-R": 29,
+        "unparsed": 0
+      },
+      "percent_of_564_pairs": {
+        "P-C": 2.6595744680851063,
+        "P-V": 79.9645390070922,
+        "P-B": 12.23404255319149,
+        "P-R": 5.141843971631205,
+        "unparsed": 0.0
+      },
+      "truncated_functions": 43,
+      "elapsed_seconds": null,
+      "function_level": {
+        "parsed": 1128,
+        "unparsed": 0,
+        "tp": 466,
+        "fp": 480,
+        "tn": 84,
+        "fn": 98,
+        "accuracy_pct": 48.758865248226954,
+        "precision_pct": 49.2600422832981,
+        "recall_pct": 82.62411347517731,
+        "f1_pct": 61.72185430463576,
+        "predicted_vulnerable": 946
+      }
+    },
+    "cot": {
+      "max_new_tokens": 512,
+      "complete": true,
+      "functions_saved": 1128,
+      "scored_pairs": 564,
+      "missing_pairs": 0,
+      "counts": {
+        "P-C": 58,
+        "P-V": 86,
+        "P-B": 96,
+        "P-R": 42,
+        "unparsed": 282
+      },
+      "percent_of_564_pairs": {
+        "P-C": 10.28368794326241,
+        "P-V": 15.24822695035461,
+        "P-B": 17.02127659574468,
+        "P-R": 7.446808510638298,
+        "unparsed": 50.0
+      },
+      "truncated_functions": 40,
+      "elapsed_seconds": null,
+      "function_level": {
+        "parsed": 736,
+        "unparsed": 392,
+        "tp": 196,
+        "fp": 162,
+        "tn": 200,
+        "fn": 178,
+        "accuracy_pct": 53.80434782608695,
+        "precision_pct": 54.7486033519553,
+        "recall_pct": 52.406417112299465,
+        "f1_pct": 53.551912568306015,
+        "predicted_vulnerable": 358
+      }
+    }
+  },
+  "reference_not_from_this_run": {
+    "model": "microsoft/unixcoder-base",
+    "source": "colab/midpoint_baseline.json",
+    "paired_counts": {
+      "P-C": 8,
+      "P-V": 76,
+      "P-B": 476,
+      "P-R": 4
+    }
+  },
+  "model_revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "fingerprint": "8b0f287e50658dc0503da13a78a6a699589a2a038012e7445482121ad71ca19c",
+  "reference_scorer_sha256": "8af664ff19ae7aa41e5ce90541f6d3f6b6ca9683fb368fbda789c9ae1a30fe0d"
+}

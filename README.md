@@ -1,163 +1,30 @@
-# PrimeVul PEFT, MoE, and GRPO
+# Vulnerability detection and repair on PrimeVul
 
-This repository contains the verified midpoint baselines and the progressive
-single-adapter LoRA pipeline that precedes the planned MoE and adversarial
-GRPO experiments.
+Can a small code model tell a vulnerable function from its patched version? We compare UniXcoder and prompted Qwen baselines with three approaches: a single LoRA adapter, a mixture of LoRA experts, and adversarial attacker–defender reinforcement learning (RL). The adapter experiments also test weakness typing and repair; the RL experiment evaluates the detector.
 
-## Existing baselines
+**New to the project?** Start with the [experiment guide](docs/approaches/README.md) for what each method tested, what changed, and what we learned. For the numbers and their source files, use the [results guide](docs/results.md). Neither requires a GPU, model weights, or the dataset.
 
-- `primevul_unixcoder_baseline_colab.ipynb`: fine-tuned UniXcoder baseline.
-- `primevul_qwen_icl_colab.ipynb`: zero-shot, two-shot, and chain-of-thought
-  Qwen2.5-Coder-7B inference baselines.
-- `unixcoder/` and `qwen/`: saved aggregate metrics and audit utilities.
+## Where to start
 
-The full UniXcoder run is available from the
-[midpoint release](https://github.com/sujitu0806/primevul-peft-moe-grpo/releases/tag/primevul-unixcoder-midpoint-full).
-Its three ZIP files contain data, checkpoint weights, and row-level results;
-cloning this repository does not download them.
+| I want to… | Start here |
+| --- | --- |
+| Compare the baselines | Run the one-line preview below, or read the [baseline protocols and 1.5B/7B prompting comparison](docs/approaches/baselines.md). |
+| Compare plain LoRA with routed LoRA experts | Open the [three-pass experiment report](https://github.com/sujitu0806/primevul-peft-moe-grpo/blob/03fd5a7f05d6162e721f7f2ae25cba5d451b81fd/three_pass/README.md). It compares both adapters with the same untuned Qwen 1.5B. |
+| Understand the RL strategy | Read [Method 3: attacker–defender RL](docs/approaches/rl-evaluation.md) for the update used in the scored run, how it differs from the earlier GRPO prototype, and the comparison with the pass-1 detector. |
+| Reproduce a baseline | Open the [UniXcoder notebook](primevul_unixcoder_baseline_colab.ipynb) or the prompted Qwen notebook for [1.5B](primevul_qwen_icl_1p5b_colab.ipynb) or [7B](primevul_qwen_icl_colab.ipynb). |
+| Run the original single-adapter notebook | Read the [LoRA setup and run guide](docs/lora.md) before opening the [Colab notebook](primevul_qwen_lora_colab.ipynb). |
+| See what an example looks like | The [sample manifest](samples/manifest.json) identifies the source and label of each small validation example. These are illustrations, not an evaluation set. |
 
-## Progressive LoRA pipeline
+## See results without training
 
-`primevul_qwen_lora_colab.ipynb` is the A100 entry point. It runs three
-progressive passes while keeping an immutable adapter after each gate:
-
-1. **Detection:** classify one function as vulnerable (`YES`) or benign
-   (`NO`).
-2. **CWE:** for a known-vulnerable function, return exactly one canonical
-   `CWE-<number>` label. A fixed detection replay set limits forgetting.
-3. **Repair:** given a vulnerable function and optionally its CWE, generate
-   the complete developer-style fixed function. Cross-entropy loss applies
-   only to repair target tokens.
-
-Free-form rationales are intentionally excluded. Detection and CWE inference
-are separate calls: run detection first, then request a CWE only when the
-function is predicted vulnerable.
-
-The base Qwen weights remain frozen in every pass. The pipeline updates only
-rank-16 LoRA weights in attention and MLP projection layers.
-
-## Data contract
-
-Place the six **original-release** PrimeVul files below one data directory:
-
-```text
-primevul_train.jsonl
-primevul_valid.jsonl
-primevul_test.jsonl
-primevul_train_paired.jsonl
-primevul_valid_paired.jsonl
-primevul_test_paired.jsonl
-```
-
-Prepare deterministic task shards with:
+From the repository root, with Python 3.10 or newer:
 
 ```bash
-python -m lora.data /path/to/raw /path/to/prepared
+python3 -m lora.compare --show-baselines
 ```
 
-Preparation verifies release row counts, adjacent vulnerable/fixed pairs,
-split ID disjointness, CWE normalization, file hashes, and exact-code
-isolation across the union of full and paired splits. Cross-split exact code
-duplicates are rejected. Pass 1 uses every vulnerable train function and a
-seeded 3:1 benign sample while forcing every train-pair member into the
-sample. Validation and test retain their natural class distributions.
+This reads the bundled JSON files and prints seven rows: UniXcoder and three prompting strategies each for Qwen 1.5B and 7B. It creates no result files. Look at **both verdicts correct** to compare them on the same 564 pairs. Their F1 scores answer different questions: UniXcoder uses the full test set; prompted Qwen uses only the paired functions with a readable verdict.
 
-The generated `manifest.json` records source hashes, sampling settings, split
-counts, pair counts, CWE coverage, and every output shard. Test examples never
-enter a training or replay shard.
+## Which version am I looking at?
 
-## Minimal pilot and A100 run
-
-Install the dependencies:
-
-```bash
-python -m pip install -r requirements-lora.txt
-```
-
-The notebook first runs a deliberately small 1.5B overfit check:
-
-```bash
-python -m lora.pilot \
-  --paired-train-jsonl prepared/pass1_train_paired.jsonl \
-  --output-dir runs/pilot_1_5b
-```
-
-The pilot must overfit 32 train pairs, emit parseable `YES`/`NO` responses,
-save the adapter, and reload it successfully. It is a wiring check, not a
-reported benchmark.
-
-The notebook then runs the 1.5B train, validation, checkpoint-selection, freeze,
-and held-out evaluation commands. Pass 1 freezes the final training adapter by default. Intermediate checkpoint
-scoring remains available as an ablation. Pass 2 and Pass 3 have explicit retention gates before their
-adapters are copied to immutable `frozen_adapter/` directories. No test shard
-is opened until all three passes are frozen.
-
-## Evaluation
-
-Detection uses normalized completion likelihoods:
-
-```text
-P(YES) / (P(YES) + P(NO))
-```
-
-The full validation split chooses the threshold that keeps FPR at or below
-0.5%. That threshold is frozen before test evaluation. Reported outputs
-include vulnerable-class F1, precision, recall, VD-S threshold transfer, and
-P-C/P-V/P-B/P-R on paired data.
-
-CWE evaluation reports:
-
-- oracle-detection classification on known-vulnerable functions;
-- end-to-end macro-F1, where a missed vulnerability is also a missed CWE;
-- only classes with at least 20 validation examples in macro-F1;
-- parse coverage and a majority-class baseline;
-- a validation-frozen class list and majority label reused unchanged on test.
-
-Repair evaluation hides the reference fix, generates a candidate
-autoregressively, and reports exact/tokenized match, corpus CodeBLEU, C/C++
-syntax validity, and detector flip rate. The default notebook evaluates the predicted-CWE pipeline only: detect, predict
-CWE, then repair. Missed detection or a wrong CWE is a hard failure. Detector
-flips use the immutable Pass 1 detector and its validation-selected threshold. Similarity and detector
-flip are diagnostics; compilation and tests are stronger evidence when
-available.
-
-## Reproducibility artifacts
-
-Each run directory contains:
-
-- `run_config.json` with prompt, dataset, environment, and configuration
-  fingerprints;
-- `trainer_history.json` and `training_summary.json`;
-- PEFT checkpoints, `candidate_adapter/`, and the gated `frozen_adapter/`;
-- validation/test predictions and aggregate `metrics.json`;
-- gate evidence identifying why a pass was frozen.
-
-Generated data, model weights, checkpoints, and run outputs are excluded from
-git by `.gitignore`.
-
-## Pass-by-pass comparison
-
-After the notebook freezes all three adapters and writes held-out metrics,
-assemble a compact comparison against the UniXcoder and prompted Qwen
-baselines:
-
-```bash
-python -m lora.compare \
-  --runs-dir runs \
-  --unixcoder-metrics unixcoder/midpoint_baseline.json \
-  --qwen-metrics qwen/metrics.json \
-  --output-dir runs/comparison
-```
-
-The command writes `comparison.json` and `comparison.csv` under the output
-directory. Missing LoRA result files are skipped so partial runs still
-produce a baseline-only table.
-
-## Tests
-
-The local tests use synthetic data and do not download models:
-
-```bash
-python -m unittest discover -s lora -p 'test_*.py' -v
-python -m unittest discover -s unixcoder -p 'test_*.py' -v
-```
+`main` contains the baseline notebooks, their small result files, and the original **gated** single-adapter pipeline in [lora/](lora/). The team’s later comparison of plain and routed adapters used a separate **ungated** three-pass run: later passes were evaluated even when detection got worse. Running the notebook on `main` does **not** reproduce that branch’s comparison table. The [results guide](docs/results.md) identifies the exact snapshots and explains which numbers can be compared.

@@ -1,0 +1,378 @@
+{
+  "description": "Selected aggregate fields from the team's archived run outputs, not new evaluations. Source paths are relative to the original project output archive; SHA-256 identifies the original file, not this extract. F1 and AP are fractions; pairs_correct counts both verdicts correct.",
+  "studies": {
+    "t4_checkpoints": {
+      "source": "t4-last-step-modal-v2/attempt-1/checkpoint_comparison.json",
+      "source_sha256": "fabf706b5feea6ad41d5dbcbf5f4256540632a22bbe293a4dd95428081924a78",
+      "metrics": {
+        "step_1000": {
+          "test_functions": 25911,
+          "test_pairs": 564,
+          "f1": 0.10920770877944323,
+          "pairs_correct": 3
+        },
+        "step_1393": {
+          "test_functions": 25911,
+          "test_pairs": 564,
+          "f1": 0.14571948998178505,
+          "pairs_correct": 2
+        }
+      }
+    },
+    "full_distribution": {
+      "source": "full-pass-v1/fair-full.json",
+      "source_sha256": "0e7c3901d8b1047b6f67b1f6bd311ef0b35a2101908b8f104fa988af1c85ab85",
+      "metrics": {
+        "plain": {
+          "auc": 0.808700197202644,
+          "ap": 0.11273138838719042,
+          "f1_at_0_5": 0
+        },
+        "routed": {
+          "auc": 0.853929616459117,
+          "ap": 0.16879934631183469,
+          "f1_at_0_5": 0
+        },
+        "independent": {
+          "auc": 0.8072539303582514,
+          "ap": 0.11314892671151006,
+          "f1_at_0_5": 0
+        },
+        "paired": {
+          "auc": 0.8050794516670927,
+          "ap": 0.11271920867644429,
+          "f1_at_0_5": 0
+        }
+      }
+    },
+    "full_distribution_plain_training": {
+      "source": "full-pass-v1/full/train-plain.json",
+      "source_sha256": "9b95daccd27cf419fcbf3acfa34ab1ccbf412dcb3d52463375b0a757189c5bb3",
+      "metrics": {
+        "family": "plain",
+        "rows": 184427,
+        "steps_run": 11527
+      }
+    },
+    "full_distribution_routed_training": {
+      "source": "full-pass-v1/full/train-routed.json",
+      "source_sha256": "c2a8a98600441fddfc133c8da2d541a68a9c858642af59f6b67380266ce8d5f3",
+      "metrics": {
+        "family": "routed",
+        "rows": 184427,
+        "steps_run": 11527
+      }
+    },
+    "hard_vs_random": {
+      "source": "fixed-hard-vs-random-v1/training/results.json",
+      "source_sha256": "cd2d325b8fe78e9983ba0926967948806fd1c0de3689e8606be9944fb73c1623",
+      "metrics": {
+        "validation_pairs": 0,
+        "arms": {
+          "random": {
+            "updates": 12,
+            "functions": 48
+          },
+          "hard": {
+            "updates": 12,
+            "functions": 48
+          }
+        }
+      }
+    },
+    "restricted_validation": {
+      "source": "fixed-hard-vs-random-v1/scanner-restricted-validation.json",
+      "source_sha256": "b48e776fe1ea49896594849e159a9e79f25e53e674ee274f0985e1d08738e238",
+      "metrics": {
+        "eligible_pairs": 0,
+        "total_validation_pairs": 562,
+        "status": "not_evaluable",
+        "reason": "No validation pair belongs to a qualified scanner CWE in the training scope."
+      }
+    },
+    "defender_dose": {
+      "source": "defender-pair-head-v1/dose/result.json",
+      "source_sha256": "20a694d109a53e1f5e81eaf0c21825ea6cb995d4adc3b02da237921e6db4cc32",
+      "metrics": {
+        "0": {
+          "pairs": 32,
+          "pairs_correct": 0
+        },
+        "12": {
+          "pairs": 32,
+          "pairs_correct": 0
+        },
+        "36": {
+          "pairs": 32,
+          "pairs_correct": 0
+        }
+      }
+    },
+    "historical_detectors_and_fixed_pair_controls": {
+      "source": "completed-held-out-evidence-v1/derived/tuned-threshold-scores.json",
+      "source_sha256": "25e85a33099062fc7689fb787c72ca77ba66593517cc25fc17bf00a4f5aeff53",
+      "metrics": {
+        "continued_sft": {
+          "f1": 0.08316488593704881,
+          "pairs_correct": 86,
+          "pairs": 564,
+          "test_rows": 25911
+        },
+        "independent": {
+          "f1": 0,
+          "pairs_correct": 0,
+          "pairs": 564,
+          "test_rows": 25911
+        },
+        "last-step": {
+          "f1": 0.12992125984251968,
+          "pairs_correct": 14,
+          "pairs": 564,
+          "test_rows": 25911
+        },
+        "legacy-routed": {
+          "f1": 0.10920770877944323,
+          "pairs_correct": 3,
+          "pairs": 564,
+          "test_rows": 25911
+        },
+        "paired": {
+          "f1": 0.0028449502133712657,
+          "pairs_correct": 1,
+          "pairs": 564,
+          "test_rows": 25911
+        },
+        "sft_pair_ranking": {
+          "f1": 0.05331627212625294,
+          "pairs_correct": 61,
+          "pairs": 564,
+          "test_rows": 25911
+        },
+        "unixcoder": {
+          "f1": 0.22836095764272563,
+          "pairs_correct": 8,
+          "pairs": 564,
+          "test_rows": 25911
+        }
+      }
+    },
+    "gated_comparison_detection": {
+      "source": "matched-b200-stages-v1/validation_status.json",
+      "source_sha256": "2ffa1f0adff1680c5b78dca5cefb7a1dc6eb46374332b8955fb868fdf70b7e48",
+      "metrics": {
+        "plain-lora": {
+          "validation_pairs_both_correct_at_half": 14,
+          "validation_pairs": 562,
+          "validation_vulnerable_f1_at_half": 0.11697247706422019
+        },
+        "routed-lora": {
+          "validation_pairs_both_correct_at_half": 18,
+          "validation_pairs": 562,
+          "validation_vulnerable_f1_at_half": 0.15429122468659595
+        }
+      }
+    },
+    "gated_comparison_outcome": {
+      "source": "matched-b200-stages-v1/waived-continuation/status.json",
+      "source_sha256": "599e59ac75469f8d6d199cac031efec1e9219283d396aa9e207986c6f7872a5b",
+      "metrics": {
+        "plain-lora": {
+          "reason": "failed; scientific validation gate",
+          "stage": "classify",
+          "state": "stopped: stage previously failed; never retried"
+        },
+        "routed-lora": {
+          "reason": "failed; scientific validation gate",
+          "stage": "classify",
+          "state": "stopped: scientific or execution gate failed"
+        }
+      }
+    },
+    "mixed_fixed_data": {
+      "source": "fixes-v1/summary.json",
+      "source_sha256": "aaeb2efa96f8bdc600691572dc70a4cf6b357c94204313faf362f39fa09688ea",
+      "metrics": {
+        "test": {
+          "mixed_joint_grpo": {
+            "f1": 0.14853556485355648,
+            "pairs_correct": 5
+          },
+          "mixed_rank": {
+            "f1": 0.2058432934926959,
+            "pairs_correct": 22
+          },
+          "mixed_sft": {
+            "f1": 0.19893190921228304,
+            "pairs_correct": 21
+          }
+        },
+        "cwe_replay_validation": {
+          "f1": 0.15803814713896458,
+          "pairs_correct": 9
+        }
+      }
+    },
+    "continuation": {
+      "source": "joint-method12-20261203-2307-v1/results.json",
+      "source_sha256": "727384cda0978bb9db2dec112901ff0880f165524ff6f7888df44e4351abc7d9",
+      "metrics": {
+        "protocol": "one seed, validation only; not a test result",
+        "families": {
+          "plain": {
+            "steps": 500,
+            "decision": "pass1",
+            "accepted": [],
+            "checkpoints": {
+              "pass1": {
+                "f1": 0.11868131868131868,
+                "ap": 0.14139263991716808,
+                "pairs_correct": 13,
+                "pairs": 562
+              },
+              "pass3": {
+                "f1": 0.14094143404488232,
+                "ap": 0.1425454958650234,
+                "pairs_correct": 5,
+                "pairs": 562
+              },
+              "step248": {
+                "f1": 0.011283497884344146,
+                "ap": 0.1547203995537694,
+                "pairs_correct": 1,
+                "pairs": 562
+              },
+              "step500": {
+                "f1": 0.0028530670470756064,
+                "ap": 0.14797865673063354,
+                "pairs_correct": 0,
+                "pairs": 562
+              }
+            }
+          },
+          "routed": {
+            "steps": 500,
+            "decision": "pass1",
+            "accepted": [],
+            "checkpoints": {
+              "pass1": {
+                "f1": 0.1575091575091575,
+                "ap": 0.13700845723274727,
+                "pairs_correct": 14,
+                "pairs": 562
+              },
+              "pass3": {
+                "f1": 0.1374326632505584,
+                "ap": 0.13543007634707313,
+                "pairs_correct": 6,
+                "pairs": 562
+              },
+              "step248": {
+                "f1": 0.01944444444444444,
+                "ap": 0.14512658704552397,
+                "pairs_correct": 0,
+                "pairs": 562
+              },
+              "step500": {
+                "f1": 0.05511811023622048,
+                "ap": 0.1480309346976973,
+                "pairs_correct": 8,
+                "pairs": 562
+              }
+            }
+          }
+        }
+      }
+    },
+    "specialist_dispatch": {
+      "source": "joint-method12-20261203-2307-v1/specialist-comparison.json",
+      "source_sha256": "441fa419b25da6c9503a4e5c90c71884e51caf86cdec1b6573a50d42da2f6646",
+      "metrics": {
+        "plain": {
+          "labeled_pairs": 45,
+          "all_pairs": 562,
+          "repair_gate_count": 1,
+          "end_to_end_exact": 0
+        },
+        "routed": {
+          "labeled_pairs": 45,
+          "all_pairs": 562,
+          "repair_gate_count": 1,
+          "end_to_end_exact": 0
+        }
+      }
+    },
+    "defender_only_pilot": {
+      "source": "defender-feasibility-2026-12-03/pilot-comparison.json",
+      "source_sha256": "7467f34c8b96d74db2fddefa5091f6f01a968ef3c221634904e03ea64982ac0e",
+      "metrics": {
+        "split": "32 short original validation pairs; no generated examples; no test",
+        "updates": 12,
+        "arms": {
+          "before": {
+            "P-C": 0,
+            "P-V": 0,
+            "P-B": 32,
+            "P-R": 0
+          },
+          "grpo": {
+            "P-C": 0,
+            "P-V": 0,
+            "P-B": 32,
+            "P-R": 0
+          },
+          "supervised": {
+            "P-C": 0,
+            "P-V": 0,
+            "P-B": 32,
+            "P-R": 0
+          }
+        }
+      }
+    },
+    "defender_only_recheck": {
+      "source": "defender-bugfix-v1/comparison.json",
+      "source_sha256": "f38ac30ecf3887e55ae747a4036f0834b2049ae2fbee295fa062dbbe929e2f23",
+      "metrics": {
+        "validation_pairs": 125,
+        "arms": {
+          "starting": 2,
+          "legacy": 1,
+          "fixed": 1
+        }
+      }
+    },
+    "frozen_heads": {
+      "source": "defender-pair-head-v1/results.json",
+      "source_sha256": "9ac2020447de29b20518a20656fa4c2655e048f5a81b4d8089bcddec9946a09c",
+      "metrics": {
+        "validation_note": "short-function, fixed-label validation only; no test and no self-play",
+        "frozen_pairs": 125,
+        "arms": {
+          "supervised_head": {
+            "pairs_correct": 3,
+            "passes_exploratory_gate": true
+          },
+          "pair_head": {
+            "pairs_correct": 2,
+            "passes_exploratory_gate": false
+          }
+        }
+      }
+    },
+    "weak_label_diagnostic": {
+      "source": "defender-bugfix-v1/weak_label/result.json",
+      "source_sha256": "45bf4d1a3565498218c346ab426fb172bb5ebc6c73ccae224fdb1531c507e50e",
+      "metrics": {
+        "note": "Only training labels vary. The actual 1.5B adapter is frozen in this ablation. Both arms use real gold validation labels.",
+        "primevul_gold": {
+          "pairs": 125,
+          "both_correct": 1
+        },
+        "scanner_as_truth": {
+          "pairs": 125,
+          "both_correct": 0
+        }
+      }
+    }
+  }
+}
